@@ -1,0 +1,46 @@
+{
+  "releases": {},
+  "tracks": {
+    "1l8jMvZ89l3EOm4DjcDXlN1km3-oTcstL": {
+      "count": 1,
+      "last": "2026-12-06T20:23:05+00:00",
+      "label": "Prakaash (Wallar Mix)"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-06T20:23:05+00:00",
+      "mode": "short",
+      "title": "Prakaash (Wallar Mix) — Wallar & Scratch B #dub #steppa",
+      "seconds": 30,
+      "visuals": [
+        "cover:Prakaash"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b15c4281c3199c0f2cdca1e",
+        "due": "2026-12-06T23:23:03.000Z",
+        "hosted": "autotube/2026-12-06-short-1",
+        "instagram": {
+          "id": "6b15c4280b3f568c37db760d",
+          "due": "2026-12-06T23:23:04.000Z"
+        },
+        "instagram_story": {
+          "id": "6b15c429b623788d98d830fe",
+          "due": "2026-12-06T23:23:04.000Z"
+        }
+      }
+    }
+  ],
+  "counters": {
+    "short": 1
+  },
+  "hosted": [
+    {
+      "id": "autotube/2026-12-06-short-1",
+      "at": "2026-12-06T20:23:03+00:00"
+    }
+  ]
+}
