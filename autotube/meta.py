@@ -103,5 +103,6 @@ def short_meta(track: Track, release: Release, cfg: dict, counter: int, url: str
         "",
         " ".join(ig_tags),
     ])
-    return {"title": title, "description": desc, "ig_caption": ig_caption, "tags": cfg["meta"]["tags"], "link": link,
+    story_link = bandcamp_link(cfg, release, "ig_story", slug(track.title))
+    return {"title": title, "description": desc, "ig_caption": ig_caption, "story_link": story_link, "tags": cfg["meta"]["tags"], "link": link,
             "bandcamp_direct": direct, "cta": f"Full track on Bandcamp · {domain}"}

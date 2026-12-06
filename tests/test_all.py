@@ -483,16 +483,21 @@ class ShortViaBuffer(unittest.TestCase):
 
     def test_public_short_also_goes_to_instagram_as_reel(self):
         pub = {**self.cfg["publish"], "visibility": "public"}
-        md = {**self.md, "ig_caption": "IG caption"}
+        md = {**self.md, "ig_caption": "IG caption", "story_link": "https://x/b?utm_medium=ig_story"}
         res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "pub", md, pub)
         creates = [x[1]["variables"]["input"] for x in FakeServer.log if x[0] == "GQL" and "CreatePost" in x[1]["query"]]
-        self.assertEqual([c["channelId"] for c in creates], ["ch1", "ch2"])
+        self.assertEqual([c["channelId"] for c in creates][:2], ["ch1", "ch2"])
         ig = creates[1]
         self.assertEqual(ig["text"], "IG caption")
         self.assertEqual(ig["metadata"]["instagram"]["type"], "reel")
         self.assertTrue(ig["metadata"]["instagram"]["shouldShareToFeed"])
         self.assertEqual(ig["assets"], creates[0]["assets"])          # el mismo video
         self.assertEqual(res["instagram"]["id"], "b1")
+        if self.cfg["publish"]["instagram"].get("story_reminder"):
+            st = creates[2]
+            self.assertEqual(st["schedulingType"], "notification")
+            self.assertEqual(st["metadata"]["instagram"]["type"], "story")
+            self.assertEqual(st["metadata"]["instagram"]["stickerFields"]["text"], "https://x/b?utm_medium=ig_story")
 
     def test_youtube_still_publishes_if_instagram_not_connected(self):
         pub = {**self.cfg["publish"], "visibility": "public"}

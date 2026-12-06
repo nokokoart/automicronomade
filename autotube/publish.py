@@ -241,3 +241,16 @@ class Buffer:
             }},
         }
         return self._schedule(inp)
+
+    def post_story_reminder(self, channel_id: str, video_url: str, meta: dict) -> dict:
+        """Story de Instagram por recordatorio: Buffer manda una notificación al celular con el video listo
+        y el link copiado; vos lo abrís en Instagram y le ponés el sticker de enlace (la API de Instagram
+        no permite stickers de link en publicaciones automáticas)."""
+        inp = {
+            "text": meta["story_link"], "channelId": channel_id, "schedulingType": "notification",
+            "assets": [{"video": {"url": video_url}}],
+            "metadata": {"instagram": {"type": "story", "shouldShareToFeed": False,
+                                       "stickerFields": {"text": meta["story_link"],
+                                                         "other": "Sticker de enlace → " + meta["story_link"]}}},
+        }
+        return self._schedule(inp)

@@ -218,6 +218,12 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
         except PublishError as e:               # YouTube ya salió: Instagram no frena la corrida
             log(f"⚠ Instagram: {e}")
             out["instagram_error"] = str(e)
+        if (cfg["publish"].get("instagram") or {}).get("story_reminder") and md.get("story_link"):
+            try:
+                out["instagram_story"] = buf.post_story_reminder(ig_channel, url, md)
+            except PublishError as e:
+                log(f"⚠ Instagram story: {e}")
+                out["instagram_story_error"] = str(e)
     else:
         out["instagram"] = f"omitido ({ig_skip or 'YouTube en privado o instagram.enabled: false'})"
     return out
