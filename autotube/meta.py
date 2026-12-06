@@ -93,4 +93,4 @@ def short_meta(track: Track, release: Release, cfg: dict, counter: int, url: str
     desc = re.sub(r"\n{3,}", "\n\n", desc)
     domain = re.sub(r"^https?://", "", cfg["label"]["bandcamp_url"]).rstrip("/")
     return {"title": title, "description": desc, "tags": cfg["meta"]["tags"], "link": link,
-            "bandcamp_direct": direct, "cta": f"Comprá el tema completo · {domain}"}
+            "bandcamp_direct": direct, "cta": f"Full track on Bandcamp · {domain}"}
