@@ -66,8 +66,9 @@ compilation:
 
 short:
   style: wami                  # wami = design system de Wami Records (negro, naranja, Montserrat) | classic
-  wami_bg_dim: 0.5             # cuánto se oscurece la portada de fondo (0 = tal cual, 1 = negro)
-  wami_bg_blur: 10             # desenfoque del fondo (px a 1080 de ancho); 0 = nítido
+  wami_bg: halftone            # fondo hecho con la portada: halftone (trama de puntos naranja) | blur
+  wami_bg_dim: 0.35            # cuánto se oscurece el fondo (0 = tal cual, 1 = negro)
+  wami_bg_blur: 10             # solo para wami_bg: blur (px a 1080 de ancho)
   seconds: [22, 30]
   fps: 30
   size: [1080, 1920]

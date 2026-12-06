@@ -298,23 +298,50 @@ def wami_layout(size: tuple[int, int]) -> dict:
     return {"cover_x": (w - side) // 2, "cover_y": 370, "side": side}
 
 
-def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int], dim: float = 0.5,
-              blur: float = 10) -> Image.Image:
-    """Fondo animado: la portada ocupa todo el cuadro, oscurecida hacia el negro de marca (wami-black)
-    para que lea como fondo; late con el bajo y el texto va aparte, encima."""
+def _fade_to_black(img: Image.Image, start: float = 0.38, end: float = 0.72) -> Image.Image:
+    """Degradé a wami-black: la textura se ve arriba y se apaga hacia abajo, donde va el texto."""
+    w, h = img.size
+    col = Image.new("L", (1, h))
+    for y in range(h):
+        t = min(max((y / h - start) / (end - start), 0.0), 1.0)
+        col.putpixel((0, y), int(255 * t ** 1.2))
+    out = img.copy()
+    out.paste(Image.new("RGB", img.size, WAMI_BLACK), (0, 0), col.resize(img.size))
+    return out
+
+
+def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int], dim: float = 0.35,
+              blur: float = 10, texture: str = "halftone") -> Image.Image:
+    """Fondo animado hecho con la portada; late con el bajo y el texto va aparte, encima.
+
+    texture="halftone": la portada convertida en trama de puntos wami-orange (la trama del brandbook).
+    texture="blur": la portada entera, desenfocada y oscurecida.
+    """
     src = Image.open(cover).convert("RGB")
-    bg = _cover_fill(src, base_size)
-    if blur:
-        bg = bg.filter(ImageFilter.GaussianBlur(radius=blur * base_size[0] / 1080))
+    bw, bh = base_size
+    if texture == "halftone":
+        gray = np.asarray(_cover_fill(src, base_size).convert("L")).astype(float) / 255
+        bg = Image.new("RGB", base_size, WAMI_BLACK)
+        d = ImageDraw.Draw(bg)
+        step = 18 * bw / size[0]
+        half = step / 2
+        y = 0.0
+        while y < bh:
+            x = 0.0
+            yc = min(int(y + half), bh - 1)
+            while x < bw:
+                v = gray[yc, min(int(x + half), bw - 1)]
+                r = (v ** 0.9) * step * 0.62
+                if r > 0.8:
+                    d.ellipse((x + half - r, y + half - r, x + half + r, y + half + r), fill=WAMI_ORANGE)
+                x += step
+            y += step
+    else:
+        bg = _cover_fill(src, base_size)
+        if blur:
+            bg = bg.filter(ImageFilter.GaussianBlur(radius=blur * bw / 1080))
     bg = Image.blend(bg, Image.new("RGB", base_size, WAMI_BLACK), dim)
-    # un poco más oscuro abajo, donde va el texto (degradé al negro de marca, sin otro color)
-    shade = Image.new("L", (1, base_size[1]))
-    for y in range(base_size[1]):
-        t = max(0.0, (y / base_size[1] - 0.5) / 0.5)
-        shade.putpixel((0, y), int(150 * t ** 1.3))
-    shade = shade.resize(base_size)
-    bg.paste(Image.new("RGB", base_size, WAMI_BLACK), (0, 0), shade)
-    return bg
+    return _fade_to_black(bg)
 
 
 def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: Path) -> None:
