@@ -38,6 +38,9 @@ class Parsing(unittest.TestCase):
         self.assertEqual(parse_release_name("Wami - Tune Up Di Sound - Wallar ft. Benjaminz"),
                          ("Tune Up Di Sound", "Wallar ft. Benjaminz"))
         self.assertEqual(parse_release_name("Wami - Faça Você Mesmo"), ("Faça Você Mesmo", ""))
+        self.assertEqual(parse_release_name("Wami - Prakaash (Wallar & Scratch B)"), ("Prakaash", "Wallar & Scratch B"))
+        self.assertEqual(parse_release_name("Wami - Mr. Fox Remixes (Various Artists)"),
+                         ("Mr. Fox Remixes (Various Artists)", ""))
 
     def test_track_names(self):
         folder = "Wami - Galaxias - Micronomade & Wallar"

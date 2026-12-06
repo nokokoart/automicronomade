@@ -63,6 +63,11 @@ def parse_release_name(folder_name: str) -> tuple[str, str]:
     parts = [p.strip() for p in re.split(r"\s+[-–]\s+", name) if p.strip()]
     if not parts:
         return folder_name.strip(), ""
+    if len(parts) == 1:
+        # 'Prakaash (Wallar & Scratch B)' -> ('Prakaash', 'Wallar & Scratch B'), solo si el paréntesis son artistas
+        m = re.match(r"^(.+?)\s*\(([^()]+)\)\s*$", parts[0])
+        if m and re.search(r"&|\bft\b|\bfeat\b|\bmeets\b|\bx\b", m.group(2), flags=re.I):
+            return m.group(1).strip(), m.group(2).strip()
     return parts[0], " & ".join(parts[1:]) if len(parts) > 1 else ""
 
 
