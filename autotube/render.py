@@ -173,7 +173,8 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
     artist = release.artists or cfg["label"]["artist"]
     overlay = work / "overlay.png"
     if style == "wami" and typ == "cover":
-        base = visuals.wami_base(path, base_size, size)
+        base = visuals.wami_base(path, base_size, size, dim=float(sc.get("wami_bg_dim", 0.5)),
+                                 blur=float(sc.get("wami_bg_blur", 10)))
         visuals.wami_overlay(size, track.title, artist, cta, overlay)
     else:
         base = (visuals.cover_card(path, base_size, fg_ratio=0.86, cy=0.38) if typ == "cover"

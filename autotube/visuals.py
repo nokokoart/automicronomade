@@ -298,19 +298,23 @@ def wami_layout(size: tuple[int, int]) -> dict:
     return {"cover_x": (w - side) // 2, "cover_y": 370, "side": side}
 
 
-def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int]) -> Image.Image:
-    """Fondo negro de marca con la portada cuadrada; es lo que late con el bajo (el texto va aparte)."""
-    lay = wami_layout(size)
-    bw, bh = base_size
-    sx, sy = bw / size[0], bh / size[1]
-    base = Image.new("RGB", base_size, WAMI_BLACK)
+def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int], dim: float = 0.5,
+              blur: float = 10) -> Image.Image:
+    """Fondo animado: la portada ocupa todo el cuadro, oscurecida hacia el negro de marca (wami-black)
+    para que lea como fondo; late con el bajo y el texto va aparte, encima."""
     src = Image.open(cover).convert("RGB")
-    side = int(lay["side"] * sx)
-    art = _cover_fill(src, (side, side))
-    # Con zoom 1 el cuadro es la base entera escalada a la salida: las posiciones escalan igual.
-    cx, cy = int(lay["cover_x"] * sx), int(lay["cover_y"] * sy)
-    base.paste(art, (cx, cy))
-    return base
+    bg = _cover_fill(src, base_size)
+    if blur:
+        bg = bg.filter(ImageFilter.GaussianBlur(radius=blur * base_size[0] / 1080))
+    bg = Image.blend(bg, Image.new("RGB", base_size, WAMI_BLACK), dim)
+    # un poco más oscuro abajo, donde va el texto (degradé al negro de marca, sin otro color)
+    shade = Image.new("L", (1, base_size[1]))
+    for y in range(base_size[1]):
+        t = max(0.0, (y / base_size[1] - 0.5) / 0.5)
+        shade.putpixel((0, y), int(150 * t ** 1.3))
+    shade = shade.resize(base_size)
+    bg.paste(Image.new("RGB", base_size, WAMI_BLACK), (0, 0), shade)
+    return bg
 
 
 def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: Path) -> None:
