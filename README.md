@@ -46,6 +46,13 @@ En GitHub: *Settings → Secrets and variables → Actions → New repository se
 
 ---
 
+## Pensado para vender en Bandcamp
+
+- **Link directo**: en cada corrida lee `wami.bandcamp.com/music` y pone en la descripción el link exacto del release (o del single, si el tema tiene página propia), no la portada del sello. El `catalog-check` muestra qué releases quedaron con link directo y cuáles no (esos se completan a mano en `releases.yaml`).
+- **Primera línea = compra**: la descripción arranca con «💿 Comprá … en Bandcamp → link», que es lo que YouTube muestra sin expandir.
+- **Más seguido lo que vende**: `selection.boost` en `config.yaml` (hoy Prakaash ×3). Actualizalo mirando *Stats* en Bandcamp.
+- **Crédito real**: el título del Short lleva a los artistas del release (p. ej. «Wallar & Scratch B»), no siempre Micronomade.
+
 ## Qué podés ajustar
 
 **`config.yaml`** — duraciones, plantillas de título, tags, visibilidad, horario de salida en Buffer, y la frase de presentación del sello.

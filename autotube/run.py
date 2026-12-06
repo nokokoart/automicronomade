@@ -12,11 +12,12 @@ import os
 import random
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
 
+from . import bandcamp as bcmod
 from . import meta as metamod
 from . import render
 from .audio import FFmpegError, probe_seconds
@@ -50,10 +51,55 @@ def summary(lines: list[str]) -> None:
 # --------------------------------------------------------------------------- #
 # Selección
 # --------------------------------------------------------------------------- #
-def order_by_freshness(items, key_fn, state: State, kind: str, rng: random.Random):
+def order_by_freshness(items, key_fn, state: State, kind: str, rng: random.Random, boost_fn=None):
+    """Primero lo que nunca salió; después lo que hace más tiempo que no sale.
+
+    `boost_fn(item) -> float` (opcional): un tema con boost 3 "envejece" 3 veces más rápido,
+    o sea que vuelve a salir unas 3 veces más seguido que el resto (y va primero entre los nunca usados).
+    """
     items = list(items)
     rng.shuffle(items)                                   # desempate aleatorio estable por semilla
-    return sorted(items, key=lambda it: state.last_used(kind, key_fn(it)))
+    now = datetime.now(timezone.utc)
+
+    def key(it):
+        b = max(float(boost_fn(it)) if boost_fn else 1.0, 0.1)
+        last = state.last_used(kind, key_fn(it))
+        if not last:
+            return (0, -b, 0.0)
+        try:
+            age = (now - datetime.fromisoformat(last)).total_seconds()
+        except ValueError:
+            age = 0.0
+        return (1, 0.0, -age * b)
+
+    return sorted(items, key=key)
+
+
+def boost_for(cfg: dict, *texts: str) -> float:
+    """config.yaml → selection.boost: {"prakaash": 3}. Busca el texto (sin acentos ni mayúsculas)
+    en el título del tema o del release; si hay varias coincidencias gana la mayor."""
+    rules = (cfg.get("selection") or {}).get("boost") or {}
+    hay = " ".join(bcmod.norm(t) for t in texts if t)
+    vals = [float(v) for k, v in rules.items() if bcmod.norm(str(k)) and bcmod.norm(str(k)) in hay]
+    return max(vals) if vals else 1.0
+
+
+def attach_bandcamp(releases: list[Release], cfg: dict) -> list:
+    """Completa release.bandcamp_url con el link exacto de cada release (si no vino en releases.yaml)."""
+    if not cfg["label"].get("bandcamp_autolink", True):
+        return []
+    try:
+        catalog = bcmod.fetch_catalog(cfg["label"]["bandcamp_url"])
+    except Exception as e:                               # Bandcamp caído no debe frenar la publicación
+        log(f"⚠ No pude leer el catálogo de Bandcamp ({e}); uso el link general.")
+        return []
+    hits = 0
+    for r in releases:
+        if not r.bandcamp_url:
+            r.bandcamp_url = bcmod.release_url(r.title, r.artists, catalog)
+        hits += bool(r.bandcamp_url)
+    log(f"Bandcamp: {len(catalog)} items en la tienda, {hits}/{len(releases)} releases con link directo")
+    return catalog
 
 
 def spread_by_release(tracks: list[Track], max_run: int = 2) -> list[Track]:
@@ -121,7 +167,8 @@ def do_catalog(releases: list[Release]) -> None:
     log(f"Catálogo: {len(releases)} releases, {n_tracks} temas")
     no_cover = [r.title for r in releases if not r.cover]
     for r in releases:
-        log(f"  · {r.title} — {r.artists}  [{len(r.tracks)} temas{'' if r.cover else ', SIN cover'}]")
+        bc = r.bandcamp_url or "⚠ sin link directo (agregalo en releases.yaml)"
+        log(f"  · {r.title} — {r.artists}  [{len(r.tracks)} temas{'' if r.cover else ', SIN cover'}]  → {bc}")
     if no_cover:
         log(f"⚠ Sin cover.jpg: {', '.join(no_cover)} (no se podrán usar en videos)")
 
@@ -205,6 +252,7 @@ def main(argv=None) -> int:
     if not releases:
         log("No encontré música. Revisá music_folder_ids y que la carpeta esté compartida con la cuenta de servicio.")
         return 2
+    bc_catalog = attach_bandcamp(releases, cfg)
     if args.mode == "catalog":
         do_catalog(releases)
         return 0
@@ -234,9 +282,10 @@ def main(argv=None) -> int:
             video = r.video
             marks = [("releases", x.id, x.title) for x in rels] + [("tracks", t.id, t.title) for t in tracks]
         else:
-            order = order_by_freshness([t for rel in releases for t in rel.tracks], lambda t: t.id,
-                                       state, "tracks", rng)
             rel_by_id = {x.id: x for x in releases}
+            order = order_by_freshness([t for rel in releases for t in rel.tracks], lambda t: t.id,
+                                       state, "tracks", rng,
+                                       boost_fn=lambda t: boost_for(cfg, t.title, rel_by_id[t.release_id].title))
             track = None
             for i, cand in enumerate(order[:8]):
                 download_and_measure(cand, source, work, i)
@@ -246,7 +295,8 @@ def main(argv=None) -> int:
             if not track:
                 raise RuntimeError("No encontré un tema lo bastante largo para un Short.")
             rel = rel_by_id[track.release_id]
-            md = metamod.short_meta(track, rel, cfg, counter)
+            md = metamod.short_meta(track, rel, cfg, counter,
+                                    url=bcmod.track_url(track.title, bc_catalog) if bc_catalog else "")
             r, start = render.render_short(track, rel, cfg, source, work, rng, md["cta"])
             md["window_start"] = round(start, 1)
             video, thumb = r.video, None
