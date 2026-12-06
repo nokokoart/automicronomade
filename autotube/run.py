@@ -41,6 +41,27 @@ def run_ffmpeg_preview(src: Path, dst: Path, seconds: int = 90) -> None:
     _run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-t", str(seconds), "-c", "copy", str(dst)])
 
 
+def sc_style_wami(cfg: dict) -> bool:
+    return cfg.get("compilation", {}).get("style") == "wami"
+
+
+def run_transition_preview(src: Path, dst: Path, chapters: list[float], secs: int = 10, n: int = 6) -> None:
+    """Preview para revisar un compilado de tema en tema: 10 s desde el arranque de cada tema (hasta n)."""
+    import tempfile
+    from .audio import run as _run
+    starts = [c for c in chapters][:n]
+    with tempfile.TemporaryDirectory() as d:
+        parts = []
+        for i, t0 in enumerate(starts):
+            part = Path(d) / f"p{i:02d}.mp4"
+            _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", str(src), "-t", str(secs),
+                  "-c", "copy", "-avoid_negative_ts", "make_zero", str(part)])
+            parts.append(part)
+        lst = Path(d) / "list.txt"
+        lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
+        _run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(dst)])
+
+
 def summary(lines: list[str]) -> None:
     p = os.environ.get("GITHUB_STEP_SUMMARY")
     if p:
@@ -364,7 +385,10 @@ def main(argv=None) -> int:
             shutil.move(str(thumb), final_thumb)
         if args.dry_run and args.mode == "compilation":
             # Para revisar sin bajar 1 GB: los primeros 90 s (sin recodificar).
-            run_ffmpeg_preview(final_video, out_dir / "preview.mp4")
+            if sc_style_wami(cfg) and r.chapters:
+                run_transition_preview(final_video, out_dir / "preview.mp4", [t for t, _ in r.chapters])
+            else:
+                run_ffmpeg_preview(final_video, out_dir / "preview.mp4")
         (out_dir / "meta.json").write_text(json.dumps(md, ensure_ascii=False, indent=2), encoding="utf-8")
         size_mb = final_video.stat().st_size / 1e6
         log(f"✔ render: {final_video.name} — {r.seconds/60:.1f} min, {size_mb:.0f} MB")

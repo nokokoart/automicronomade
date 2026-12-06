@@ -83,6 +83,9 @@ def render_compilation(tracks: list[Track], releases: list[Release], cfg: dict, 
     total = t
     (work / "audio.txt").write_text("".join(f"file '{w.resolve()}'\n" for w in wavs), encoding="utf-8")
 
+    if cc.get("style") == "wami" and per_track:
+        return _render_wami_compilation(tracks, releases, cfg, source, work, rng, wavs, chapters, total)
+
     # 2) Visuales → un clip corto en loop por cada portada / imagen del banco.
     covers, bank = collect_visuals(releases, source, work, "landscape")
     if not covers and not bank:
@@ -188,3 +191,40 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
     out = work / "short.mp4"
     visuals.bass_clip(base, size, fps, env, float(sc["bass_zoom"]), wav, overlay, out)
     return Rendered(video=out, thumbnail=None, seconds=audio.probe_seconds(out), visuals_used=[name]), start
+
+
+def _render_wami_compilation(tracks, releases, cfg, source, work, rng, wavs, chapters, total) -> Rendered:
+    """Compilado 16:9 de Wami: cada tema tiene su fondo (trama de su portada) que late con su bajo y
+    su tarjeta (título, artistas, portada, botón). Al cambiar de tema cambia todo."""
+    cc = cfg["compilation"]
+    size, fps = tuple(cc["size"]), int(cc["fps"])
+    cta = "Full track on Bandcamp · wami.bandcamp.com"
+    covers, bank = collect_visuals(releases, source, work, "landscape")
+    cover_of = {rid: item[1] for rid, item in covers.items() if item[2] == "cover"}
+    fallback = next(iter(cover_of.values()), None) or (bank[0][1] if bank else None)
+    if fallback is None:
+        raise RuntimeError("No hay portadas para el compilado.")
+    rel_by_id = {r.id: r for r in releases}
+    clips = []
+    n = len(tracks)
+    for i, (tr, wav) in enumerate(zip(tracks, wavs)):
+        rel = rel_by_id.get(tr.release_id)
+        cov = cover_of.get(tr.release_id, fallback)
+        ov = work / f"comp-ov-{i:03d}.png"
+        visuals.comp_overlay(size, tr.title, (rel.artists if rel else "") or cfg["label"]["artist"],
+                             f"{i + 1:02d} / {n:02d}", cta, Path(cov) if cov else None, ov)
+        env = audio.bass_envelope(wav, fps, float(cfg["short"]["bass_cutoff_hz"]))
+        clip = work / f"comp-{i:03d}.mp4"
+        visuals.comp_track_clip(Path(cov), wav, clip, ov, size, fps, env,
+                                float(cc.get("bass_zoom", 0.035)))
+        clips.append(clip)
+        print(f"  tema {i + 1}/{n}: {tr.title}", flush=True)
+    lst = work / "wami_clips.txt"
+    lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips), encoding="utf-8")
+    out = work / "compilation.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+         "-c", "copy", "-movflags", "+faststart", str(out)])
+    first = fallback
+    return Rendered(video=out, thumbnail=None, seconds=audio.probe_seconds(out), chapters=chapters,
+                    visuals_used=[str(cover_of.get(t.release_id, fallback)) for t in tracks],
+                    thumb_src=(Path(first), "cover"))

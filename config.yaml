@@ -63,6 +63,8 @@ compilation:
   loop_seconds: 24
   breathing_zoom: 0.045        # respiración lenta de la imagen (0 = estática)
   block_minutes: 3.0           # cada cuánto cambia de imagen si hay varias
+  style: wami                  # wami = fondo que late con el bajo + tarjeta del tema que cambia | classic
+  bass_zoom: 0.035             # cuánto late el fondo con el bajo
 
 short:
   style: wami                  # wami = design system de Wami Records (negro, naranja, Montserrat) | classic

@@ -416,3 +416,85 @@ def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: 
     if sub:
         _spaced(g, (L, by + bh_ + 14), sub.lower(), montserrat(22, 500), WAMI_MUTED + (255,), 0.06)
     ov.save(out)
+
+
+# --------------------------------------------------------------------------- #
+# Compilado 16:9 con estilo Wami: fondo animado con el bajo + tarjeta del tema que cambia
+# --------------------------------------------------------------------------- #
+def comp_overlay(size: tuple[int, int], title: str, artists: str, position: str, cta: str,
+                 cover: Path | None, out: Path, label: str = "NOW PLAYING") -> None:
+    """Capa fija de un tema: W arriba, título y artistas a la izquierda, portada a la derecha,
+    botón de compra abajo. Se re-renderiza por tema; el fondo es el que late."""
+    from . import wami_templates as T
+    w, h = size
+    ov = Image.new("RGBA", size, (0, 0, 0, 0))
+    ov.paste(Image.new("RGBA", size, (8, 8, 8, 255)), (0, 0), _hshade(size))   # oscurece la izquierda
+    g = ImageDraw.Draw(ov)
+    ov.alpha_composite(T.mark(96), (150, 96))
+    g.text((150, 214), "WAMI RECORDS · SOUND SYSTEM CULTURE", font=T.mono(22, 500), fill=WAMI_CREAM + (255,))
+    g.text((150, 300), label, font=montserrat(30, 800), fill=WAMI_ORANGE + (255,))
+    f, lines = _fit(g, title.upper(), 96, 46, 1000)
+    y = 350
+    for ln in lines:
+        g.text((150, y), ln, font=f, fill=(255, 255, 255, 255))
+        y += int(f.size * 1.06)
+    fa = montserrat(38, 600)
+    g.text((150, y + 14), artists, font=fa, fill=WAMI_ORANGE + (255,))
+    if cover is not None:
+        art = Image.open(cover).convert("RGB")
+        c = min(art.size)
+        art = art.crop(((art.width - c) // 2, (art.height - c) // 2, (art.width + c) // 2, (art.height + c) // 2))
+        side = 400
+        sh = Image.new("RGBA", (side + 60, side + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rectangle((30, 36, side + 30, side + 36), fill=(0, 0, 0, 180))
+        from PIL import ImageFilter
+        sh = sh.filter(ImageFilter.GaussianBlur(14))
+        ov.alpha_composite(sh, (w - side - 150 - 30, 330 - 4))
+        ov.paste(art.resize((side, side), Image.LANCZOS), (w - side - 150, 330))
+    by, bh_ = 880, 96
+    g.rounded_rectangle((150, by, 150 + 560, by + bh_), radius=bh_ // 2, outline=WAMI_ORANGE + (255,), width=4)
+    fb = montserrat(30, 700)
+    tw = _spaced_width(g, "BUY ON BANDCAMP", fb, 0.06)
+    _spaced(g, (150 + (560 - tw) // 2, by + (bh_ - 30) // 2 - 4), "BUY ON BANDCAMP", fb, (255, 255, 255, 255), 0.06)
+    sub = cta.partition(" · ")[2] or "wami.bandcamp.com"
+    g.text((150, by + bh_ + 18), sub.lower(), font=T.mono(24, 500), fill=WAMI_CREAM + (255,))
+    g.text((w - 150 - 260, h - 110), position, font=T.mono(26, 600), fill=WAMI_CREAM + (255,))
+    ov.save(out)
+
+
+WAMI_CREAM = (232, 220, 200)
+
+
+def _hshade(size: tuple[int, int]) -> Image.Image:
+    w, h = size
+    row = Image.new("L", (w, 1), 0)
+    for x in range(w):
+        row.putpixel((x, 0), int(255 * max(0.0, min(1.0, (w * 0.62 - x) / (w * 0.5))) * 0.8))
+    return row.resize((w, h))
+
+
+def _fit(g, text: str, start: int, min_size: int, max_w: int):
+    size = start
+    while size > min_size:
+        f = montserrat(size, 800)
+        if g.textlength(text, font=f) <= max_w:
+            return f, [text]
+        size -= 4
+    f = montserrat(min_size, 800)
+    words, lines, cur = text.split(), [], ""
+    for wd in words:
+        t = (cur + " " + wd).strip()
+        if g.textlength(t, font=f) <= max_w or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = wd
+    lines.append(cur)
+    return f, lines[:2]
+
+
+def comp_track_clip(cover: Path, wav: Path, out: Path, overlay: Path, size: tuple[int, int], fps: int,
+                    env: np.ndarray, zoom: float) -> None:
+    """Un tema del compilado: fondo animado (trama de la portada) que late con su bajo + capa fija."""
+    base_size = (int(size[0] * 1.18), int(size[1] * 1.18))
+    base = wami_base(cover, base_size, size, dim=0.45, blur=10, texture="halftone")
+    bass_clip(base, size, fps, env, zoom, wav, overlay, out)
