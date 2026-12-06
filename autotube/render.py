@@ -173,7 +173,7 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
             else visuals.fill_image(path, base_size))
 
     overlay = work / "overlay.png"
-    visuals.short_overlay(size, track.title, cfg["label"]["artist"], cta, overlay)
+    visuals.short_overlay(size, track.title, release.artists or cfg["label"]["artist"], cta, overlay)
     out = work / "short.mp4"
     visuals.bass_clip(base, size, fps, env, float(sc["bass_zoom"]), wav, overlay, out)
     return Rendered(video=out, thumbnail=None, seconds=audio.probe_seconds(out), visuals_used=[name]), start
