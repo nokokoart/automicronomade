@@ -43,6 +43,7 @@ channels:
   - name: main
     zernio_account_id: ""
     buffer_channel_id: ""
+    buffer_instagram_channel_id: ""   # vacío = el único Instagram conectado en Buffer (@wamirecords)
 
 audio:
   loudnorm: true               # parejo entre temas
@@ -89,6 +90,12 @@ publish:
     api_base: "https://api.cloudinary.com/v1_1"
     folder: autotube
     keep_days: 3               # se borran del hosting pasados estos días (Buffer ya lo bajó hace rato)
+  # El mismo Short sale como Reel en el Instagram conectado en Buffer (@wamirecords).
+  # Instagram no tiene "privado": mientras visibility sea private, el Reel NO se publica.
+  instagram:
+    enabled: true
+    hashtags: ["#dub", "#steppa", "#ukdub", "#steppers", "#soundsystem", "#dubmusic", "#reggae",
+               "#wamirecords", "#bandcamp"]
   # Buffer solo publica Shorts de YouTube (no videos largos).
   shorts_publisher: buffer     # buffer | zernio
   # none = no se publican compilados largos (el workflow `compilation` queda solo para pruebas en seco).

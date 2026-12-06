@@ -51,6 +51,7 @@ En GitHub: *Settings → Secrets and variables → Actions → New repository se
 - **Link directo**: en cada corrida lee `wami.bandcamp.com/music` y pone en la descripción el link exacto del release (o del single, si el tema tiene página propia), no la portada del sello. El `catalog-check` muestra qué releases quedaron con link directo y cuáles no (esos se completan a mano en `releases.yaml`).
 - **Primera línea = compra**: la descripción arranca con «💿 Comprá … en Bandcamp → link», que es lo que YouTube muestra sin expandir.
 - **Más seguido lo que vende**: `selection.boost` en `config.yaml` (hoy Prakaash ×3). Actualizalo mirando *Stats* en Bandcamp.
+- **Instagram**: el mismo Short sale como Reel en @wamirecords (conectado en Buffer), con «link in bio → Bandcamp». Mientras `visibility` sea `private` no se publica en Instagram, porque ahí no existe el privado.
 - **Crédito real**: el título del Short lleva a los artistas del release (p. ej. «Wallar & Scratch B»), no siempre Micronomade.
 
 ## Qué podés ajustar

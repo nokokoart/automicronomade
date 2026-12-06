@@ -178,6 +178,15 @@ class BandcampLinks(unittest.TestCase):
         self.assertIn("https://wami.bandcamp.com/track/prendo-one?utm_source", m["link"])
         self.assertEqual(rel.bandcamp_url, "")                  # no ensucia el release original
 
+    def test_instagram_caption_says_link_in_bio(self):
+        rel = Release("r", "f", "Prakaash", "Wallar & Scratch B")
+        tr = Track(FileRef("t", "x.wav"), "r", "Prakaash", 1, "Prakaash (Wallar Mix)")
+        c = meta.short_meta(tr, rel, CFG, 0)["ig_caption"]
+        self.assertTrue(c.startswith("Prakaash (Wallar Mix) — Wallar & Scratch B"))
+        self.assertIn("link in bio", c)
+        self.assertNotIn("http", c)                                # en Instagram los links no son clickeables
+        self.assertIn("#steppa", c)
+
 
 class Boost(unittest.TestCase):
     def test_boost_rules(self):
@@ -463,6 +472,27 @@ class ShortViaBuffer(unittest.TestCase):
             publish_short_via_buffer(self.cfg, {}, self.state, self.video, "fallido", self.md, self.cfg["publish"])
         self.assertEqual([x[2]["public_id"] for x in FakeServer.log if x[0] == "CLD_DEL"], ["autotube/fallido"])
         self.assertEqual(self.state.data["hosted"], [])
+
+    def test_instagram_skipped_while_private(self):
+        pub = {**self.cfg["publish"], "visibility": "private"}
+        md = {**self.md, "ig_caption": "IG"}
+        res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "priv", md, pub)
+        creates = [x[1] for x in FakeServer.log if x[0] == "GQL" and "CreatePost" in x[1]["query"]]
+        self.assertEqual(len(creates), 1)
+        self.assertIn("omitido", res["instagram"])
+
+    def test_public_short_also_goes_to_instagram_as_reel(self):
+        pub = {**self.cfg["publish"], "visibility": "public"}
+        md = {**self.md, "ig_caption": "IG caption"}
+        res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "pub", md, pub)
+        creates = [x[1]["variables"]["input"] for x in FakeServer.log if x[0] == "GQL" and "CreatePost" in x[1]["query"]]
+        self.assertEqual([c["channelId"] for c in creates], ["ch1", "ch2"])
+        ig = creates[1]
+        self.assertEqual(ig["text"], "IG caption")
+        self.assertEqual(ig["metadata"]["instagram"]["type"], "reel")
+        self.assertTrue(ig["metadata"]["instagram"]["shouldShareToFeed"])
+        self.assertEqual(ig["assets"], creates[0]["assets"])          # el mismo video
+        self.assertEqual(res["instagram"]["id"], "b1")
 
 
 def meta_now() -> str:

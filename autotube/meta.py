@@ -92,5 +92,16 @@ def short_meta(track: Track, release: Release, cfg: dict, counter: int, url: str
     ])
     desc = re.sub(r"\n{3,}", "\n\n", desc)
     domain = re.sub(r"^https?://", "", cfg["label"]["bandcamp_url"]).rstrip("/")
-    return {"title": title, "description": desc, "tags": cfg["meta"]["tags"], "link": link,
+    ig_tags = (cfg.get("publish", {}).get("instagram") or {}).get("hashtags") or cfg["meta"]["hashtags"]
+    ig_caption = "\n".join([
+        f"{track.title} — {artist}",
+        "",
+        f"💿 Full track on Bandcamp → link in bio ({domain})",
+        f"💿 Tema completo en Bandcamp → link en la bio",
+        "",
+        f"{label} · {cfg['label'].get('tagline_en', '')}".rstrip(" ·"),
+        "",
+        " ".join(ig_tags),
+    ])
+    return {"title": title, "description": desc, "ig_caption": ig_caption, "tags": cfg["meta"]["tags"], "link": link,
             "bandcamp_direct": direct, "cta": f"Full track on Bandcamp · {domain}"}

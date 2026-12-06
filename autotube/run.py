@@ -188,6 +188,9 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
                              md: dict, pub: dict) -> dict:
     host, buf = Cloudinary(cfg), Buffer(cfg)
     channel_id = buf.youtube_channel(chan.get("buffer_channel_id", ""))   # si falla, que sea antes de subir
+    # Instagram no tiene "privado": solo sale cuando el Short de YouTube va público (o no listado).
+    ig_on = bool((cfg["publish"].get("instagram") or {}).get("enabled")) and pub["visibility"] != "private"
+    ig_channel = buf.instagram_channel(chan.get("buffer_instagram_channel_id", "")) if ig_on else ""
     cleanup_hosted(host, state)
     url, pid = host.upload(video, name)
     state.add_hosted(pid)
@@ -200,7 +203,16 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
             pass
         state.drop_hosted(pid)
         raise
-    return {**res, "hosted": pid}
+    out = {**res, "hosted": pid}
+    if ig_on:
+        try:
+            out["instagram"] = buf.post_reel(ig_channel, url, md, pub)
+        except PublishError as e:               # YouTube ya salió: Instagram no frena la corrida
+            log(f"⚠ Instagram: {e}")
+            out["instagram_error"] = str(e)
+    else:
+        out["instagram"] = "omitido (YouTube en privado o instagram.enabled: false)"
+    return out
 
 
 def finish(args, state: State, entry: dict, out_dir: Path, work: Path, lines: list[str]) -> None:

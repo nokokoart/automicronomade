@@ -173,20 +173,53 @@ class Buffer:
             raise PublishError(f"Buffer GraphQL: {data['errors']}")
         return data["data"]
 
-    def youtube_channel(self, wanted: str = "") -> str:
+    def channels(self) -> list[dict]:
+        if getattr(self, "_channels", None) is None:
+            orgs = self._gql("query GetOrganizations { account { organizations { id name } } }")
+            org_id = orgs["account"]["organizations"][0]["id"]
+            if not re.fullmatch(r"[A-Za-z0-9_\-]+", str(org_id)):
+                raise PublishError(f"Id de organización con formato inesperado: {org_id!r}")
+            # El id va inline: la doc no muestra el nombre del tipo de la variable.
+            self._channels = self._gql(
+                'query GetChannels { channels(input: {organizationId: "%s"}) { id name service } }' % org_id
+            )["channels"]
+        return self._channels
+
+    def channel(self, service: str, wanted: str = "", config_key: str = "") -> str:
         if wanted:
             return wanted
-        orgs = self._gql("query GetOrganizations { account { organizations { id name } } }")
-        org_id = orgs["account"]["organizations"][0]["id"]
-        if not re.fullmatch(r"[A-Za-z0-9_\-]+", str(org_id)):
-            raise PublishError(f"Id de organización con formato inesperado: {org_id!r}")
-        # El id va inline: la doc no muestra el nombre del tipo de la variable.
-        ch = self._gql('query GetChannels { channels(input: {organizationId: "%s"}) { id name service } }'
-                       % org_id)["channels"]
-        yt = [c for c in ch if str(c.get("service", "")).lower() == "youtube"]
-        if len(yt) != 1:
-            raise PublishError(f"Hay {len(yt)} canales de YouTube en Buffer; poné buffer_channel_id en config.yaml.")
-        return yt[0]["id"]
+        found = [c for c in self.channels() if str(c.get("service", "")).lower() == service]
+        if len(found) != 1:
+            raise PublishError(f"Hay {len(found)} canales de {service} en Buffer; poné {config_key} en config.yaml.")
+        return found[0]["id"]
+
+    def youtube_channel(self, wanted: str = "") -> str:
+        return self.channel("youtube", wanted, "buffer_channel_id")
+
+    def instagram_channel(self, wanted: str = "") -> str:
+        return self.channel("instagram", wanted, "buffer_instagram_channel_id")
+
+    def _schedule(self, inp: dict) -> dict:
+        if self.mode == "customScheduled":
+            due = datetime.now(timezone.utc) + timedelta(hours=self.delay)
+            inp |= {"mode": "customScheduled", "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z")}
+        else:
+            inp["mode"] = "addToQueue"
+        res = self._gql(self.CREATE, {"input": inp})["createPost"]
+        if "message" in res:
+            raise PublishError(f"Buffer rechazó el post: {res['message']}")
+        post = res.get("post", {})
+        return {"id": post.get("id"), "due": post.get("dueAt")}
+
+    def post_reel(self, channel_id: str, video_url: str, meta: dict, pub: dict) -> dict:
+        """Reel de Instagram (Instagram no tiene privado: solo se llama cuando el video va público)."""
+        inp = {
+            "text": meta["ig_caption"], "channelId": channel_id, "schedulingType": "automatic",
+            "assets": [{"video": {"url": video_url}}],
+            "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True,
+                                       "isAiGenerated": bool(pub.get("contains_ai_visuals", False))}},
+        }
+        return self._schedule(inp)
 
     def post_short(self, channel_id: str, video_url: str, meta: dict, pub: dict) -> dict:
         inp = {
@@ -198,13 +231,4 @@ class Buffer:
                 "notifySubscribers": True, "isAiGenerated": bool(pub.get("contains_ai_visuals", False)),
             }},
         }
-        if self.mode == "customScheduled":
-            due = datetime.now(timezone.utc) + timedelta(hours=self.delay)
-            inp |= {"mode": "customScheduled", "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z")}
-        else:
-            inp["mode"] = "addToQueue"
-        res = self._gql(self.CREATE, {"input": inp})["createPost"]
-        if "message" in res:
-            raise PublishError(f"Buffer rechazó el post: {res['message']}")
-        post = res.get("post", {})
-        return {"id": post.get("id"), "due": post.get("dueAt")}
+        return self._schedule(inp)
