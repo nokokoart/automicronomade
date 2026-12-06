@@ -7,7 +7,7 @@ import json, os, subprocess, sys, datetime, urllib.request
 from zoneinfo import ZoneInfo
 
 GRAFITO, MENTA, NARANJA, LIMA = (40, 40, 40), (197, 216, 195), (255, 107, 61), (222, 255, 56)
-LOGO_URL = "https://img.recraft.ai/GkjTaXo0b--sRrjnHCXUV-rFPPEAVzad-6pm37gVPUA/raw:1/plain/abs://prod/images/9c038723-3874-4f8d-b423-7ed31e6a6642"
+LOGO_URL = "https://raw.githubusercontent.com/nokokoart/automicronomade/yeti-del-dia/logo.png"
 F = "fonts/fontsource-{0}-5.3.0/package/files/{0}-latin-{1}-normal.woff"
 
 ESTILOS = [
@@ -56,7 +56,7 @@ def setup():
         subprocess.run(f"cd fonts && npm pack @fontsource/{p}@5.3.0 >/dev/null 2>&1 && "
                        f"mkdir -p fontsource-{p}-5.3.0 && tar xzf fontsource-{p}-5.3.0.tgz -C fontsource-{p}-5.3.0",
                        shell=True, check=True)
-    urllib.request.urlretrieve(LOGO_URL, "logo.webp")
+    urllib.request.urlretrieve(LOGO_URL, "logo_dl.png")
     print("setup ok")
 
 MET = {"clearsky": "Despejado", "fair": "Mayormente despejado", "partlycloudy": "Parcialmente nublado",
@@ -158,7 +158,7 @@ def compose(photo):
                            f"{d['dato1']} · {d['dato2']}"]):
         dr.text((M, yb + 30 + i * 36), l, font=m2, fill=MENTA)
 
-    lg = Image.open("logo.webp").convert("RGBA")
+    lg = Image.open("logo_dl.png").convert("RGBA")
     lg.thumbnail((250, 250), Image.LANCZOS)
     lx, ly = W - M - lg.width, H - M - lg.height
     orb = Image.new("RGBA", (W, H), (0, 0, 0, 0))
