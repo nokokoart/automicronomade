@@ -21,6 +21,10 @@ on:
         type: choice
         options: [config, private, unlisted, public]
         default: config
+      minutes:
+        description: "Duración en minutos, p. ej. 15,16 (vacío = config: 55 a 85)"
+        type: string
+        default: ""
 
 concurrency:
   group: autotube-state            # un solo job a la vez toca el estado
@@ -58,6 +62,7 @@ jobs:
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
           K="${{ inputs.kind }}"; [ -n "$K" ] && [ "$K" != "auto" ] && ARGS="$ARGS --kind $K"
           V="${{ inputs.visibility }}"; [ -n "$V" ] && [ "$V" != "config" ] && ARGS="$ARGS --visibility $V"
+          M="${{ inputs.minutes }}"; [ -n "$M" ] && ARGS="$ARGS --minutes $M"
           python -m autotube.run compilation $ARGS
 
       - name: Subir muestra para revisar (solo dry-run)
