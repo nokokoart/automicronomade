@@ -111,9 +111,17 @@ class Cloudinary:
         raw = url or os.environ.get("CLOUDINARY_URL", "")
         if not raw:
             raise PublishError("Falta el secret CLOUDINARY_URL.")
-        m = re.fullmatch(r"cloudinary://([^:@/\s]+):([^:@/\s]+)@([^/\s]+)", raw.strip())
+        txt = raw.strip().strip('"\'').strip()
+        txt = re.sub(r"^(export\s+)?CLOUDINARY_URL\s*=\s*", "", txt, flags=re.I).strip('"\'').strip()
+        m = re.fullmatch(r"cloudinary://([^:@/\s<>]+):([^:@/\s<>]+)@([^/\s<>]+)/?", txt)
         if not m:
-            raise PublishError("CLOUDINARY_URL tiene un formato inesperado "
+            # diagnóstico sin mostrar el secreto
+            why = ("tiene los textos de ejemplo <your_api_key>/<your_api_secret>: hay que reemplazarlos por la clave real"
+                   if "<" in txt or "your_api" in txt.lower()
+                   else "no empieza con cloudinary://" if not txt.lower().startswith("cloudinary://")
+                   else "le falta ':' entre clave y secreto o '@' antes del cloud name" if txt.count("@") != 1 or ":" not in txt[13:]
+                   else "tiene espacios o caracteres de más")
+            raise PublishError(f"CLOUDINARY_URL tiene un formato inesperado: {why} "
                                "(esperado: cloudinary://<api_key>:<api_secret>@<cloud_name>).")
         self.key, self.secret, self.cloud = m.groups()
 

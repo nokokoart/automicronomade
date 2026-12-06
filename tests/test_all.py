@@ -221,6 +221,18 @@ class ServiceAccountSecret(unittest.TestCase):
         self.assertEqual(parse_sa_json(base64.b64encode(good.encode()).decode())["type"], "service_account")
 
 
+class CloudinarySecret(unittest.TestCase):
+    def test_accepts_dashboard_paste_and_explains_errors(self):
+        c = Cloudinary(CFG, url='CLOUDINARY_URL=cloudinary://123:abc@demo')
+        self.assertEqual((c.key, c.secret, c.cloud), ("123", "abc", "demo"))
+        c = Cloudinary(CFG, url=' "cloudinary://123:abc@demo" ')
+        self.assertEqual(c.cloud, "demo")
+        with self.assertRaisesRegex(PublishError, "textos de ejemplo"):
+            Cloudinary(CFG, url="cloudinary://<your_api_key>:<your_api_secret>@demo")
+        with self.assertRaisesRegex(PublishError, "no empieza"):
+            Cloudinary(CFG, url="123:abc@demo")
+
+
 class FakeServer(BaseHTTPRequestHandler):
     log: list = []
     fail_post = False
