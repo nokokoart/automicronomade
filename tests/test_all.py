@@ -229,8 +229,9 @@ class CloudinarySecret(unittest.TestCase):
         self.assertEqual(c.cloud, "demo")
         with self.assertRaisesRegex(PublishError, "textos de ejemplo"):
             Cloudinary(CFG, url="cloudinary://<your_api_key>:<your_api_secret>@demo")
-        with self.assertRaisesRegex(PublishError, "no empieza"):
+        with self.assertRaisesRegex(PublishError, "no contiene"):
             Cloudinary(CFG, url="123:abc@demo")
+        self.assertEqual(Cloudinary(CFG, url="\u200b`cloudinary://1:2@demo`").cloud, "demo")
 
 
 class FakeServer(BaseHTTPRequestHandler):

@@ -111,16 +111,21 @@ class Cloudinary:
         raw = url or os.environ.get("CLOUDINARY_URL", "")
         if not raw:
             raise PublishError("Falta el secret CLOUDINARY_URL.")
-        txt = raw.strip().strip('"\'').strip()
-        txt = re.sub(r"^(export\s+)?CLOUDINARY_URL\s*=\s*", "", txt, flags=re.I).strip('"\'').strip()
-        m = re.fullmatch(r"cloudinary://([^:@/\s<>]+):([^:@/\s<>]+)@([^/\s<>]+)/?", txt)
+        txt = raw.strip()
+        # Tolerante con lo que se pega: prefijo CLOUDINARY_URL=, comillas, backticks, caracteres invisibles.
+        m = re.search(r"cloudinary://([^:@/\s<>`'\"]+):([^:@/\s<>`'\"]+)@([A-Za-z0-9_-]+)", txt)
         if not m:
+            low = txt.lower()
             # diagnóstico sin mostrar el secreto
-            why = ("tiene los textos de ejemplo <your_api_key>/<your_api_secret>: hay que reemplazarlos por la clave real"
-                   if "<" in txt or "your_api" in txt.lower()
-                   else "no empieza con cloudinary://" if not txt.lower().startswith("cloudinary://")
-                   else "le falta ':' entre clave y secreto o '@' antes del cloud name" if txt.count("@") != 1 or ":" not in txt[13:]
-                   else "tiene espacios o caracteres de más")
+            if "<" in txt or "your_api" in low:
+                why = "tiene los textos de ejemplo <your_api_key>/<your_api_secret>: hay que reemplazarlos por la clave real"
+            elif "cloudinary:" not in low:
+                why = (f"no contiene 'cloudinary://' (tiene {len(txt)} caracteres; "
+                       f"{'parece solo una clave suelta' if ':' not in txt and '@' not in txt else 'revisá que sea la línea completa'})")
+            elif txt.count("@") != 1:
+                why = "le falta (o sobra) la '@' antes del cloud name"
+            else:
+                why = "le falta ':' entre la API key y el API secret, o tiene espacios en el medio"
             raise PublishError(f"CLOUDINARY_URL tiene un formato inesperado: {why} "
                                "(esperado: cloudinary://<api_key>:<api_secret>@<cloud_name>).")
         self.key, self.secret, self.cloud = m.groups()
