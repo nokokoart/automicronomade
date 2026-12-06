@@ -65,6 +65,7 @@ compilation:
   block_minutes: 3.0           # cada cuánto cambia de imagen si hay varias
 
 short:
+  style: wami                  # wami = design system de Wami Records (negro, naranja, Montserrat) | classic
   seconds: [22, 30]
   fps: 30
   size: [1080, 1920]

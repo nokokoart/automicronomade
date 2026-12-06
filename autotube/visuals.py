@@ -262,3 +262,112 @@ def normalize_loop(src: Path, size, fps: int, out: Path, pingpong: bool = True, 
     run(["ffmpeg", "-v", "error", "-y", "-t", f"{max_seconds}", "-i", str(src), "-an", "-vf", vf,
          "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-r", str(fps), "-g", str(fps * 2),
          "-bf", "2", "-movflags", "+faststart", str(out)])
+
+
+# --------------------------------------------------------------------------- #
+# Estilo Wami Records (design system "Wami Records": negro #111111, naranja #FF4A2E, Montserrat)
+# --------------------------------------------------------------------------- #
+ROOT_DIR = Path(__file__).resolve().parent.parent
+WAMI_ORANGE, WAMI_BLACK, WAMI_WHITE, WAMI_MUTED = (255, 74, 46), (17, 17, 17), (255, 255, 255), (163, 163, 163)
+# Zona segura de Reels/Shorts (1080×1920): nada de texto arriba de y=250, abajo de y=1500 ni a la derecha de x=930.
+SAFE = {"top": 250, "bottom": 1500, "left": 90, "right": 930}
+
+
+def montserrat(size: int, weight: int = 700) -> ImageFont.FreeTypeFont:
+    p = ROOT_DIR / "assets" / "fonts" / f"montserrat-latin-{weight}-normal.woff"
+    return ImageFont.truetype(str(p), size) if p.exists() else font(size)
+
+
+def _spaced(draw: ImageDraw.ImageDraw, xy, text: str, fnt, fill, tracking: float) -> int:
+    """Texto con letter-spacing (tracking en em). Devuelve el ancho dibujado."""
+    x, y = xy
+    gap = fnt.size * tracking
+    for ch in text:
+        draw.text((x, y), ch, font=fnt, fill=fill)
+        x += draw.textlength(ch, font=fnt) + gap
+    return int(x - xy[0] - gap)
+
+
+def _spaced_width(draw, text: str, fnt, tracking: float) -> int:
+    return int(sum(draw.textlength(c, font=fnt) for c in text) + fnt.size * tracking * max(len(text) - 1, 0))
+
+
+def wami_layout(size: tuple[int, int]) -> dict:
+    w, h = size
+    side = 720
+    return {"cover_x": (w - side) // 2, "cover_y": 390, "side": side}
+
+
+def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int]) -> Image.Image:
+    """Fondo negro de marca con la portada cuadrada; es lo que late con el bajo (el texto va aparte)."""
+    lay = wami_layout(size)
+    bw, bh = base_size
+    sx, sy = bw / size[0], bh / size[1]
+    base = Image.new("RGB", base_size, WAMI_BLACK)
+    src = Image.open(cover).convert("RGB")
+    side = int(lay["side"] * sx)
+    art = _cover_fill(src, (side, side))
+    # Con zoom 1 el cuadro es la base entera escalada a la salida: las posiciones escalan igual.
+    cx, cy = int(lay["cover_x"] * sx), int(lay["cover_y"] * sy)
+    base.paste(art, (cx, cy))
+    return base
+
+
+def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: Path) -> None:
+    """Texto fijo del Reel con el design system de Wami: marca arriba, título y artistas, botón de compra."""
+    w, h = size
+    lay = wami_layout(size)
+    ov = Image.new("RGBA", size, (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
+    L, R = SAFE["left"], SAFE["right"]
+
+    # Cabecera: la W. + WAMI RECORDS / SOUND SYSTEM CULTURE
+    mark_p = ROOT_DIR / "assets" / "brand" / "wami-mark.png"
+    x = L
+    if mark_p.exists():
+        mark = Image.open(mark_p).convert("RGBA")
+        mh = 56
+        mark = mark.resize((int(mark.width * mh / mark.height), mh), Image.LANCZOS)
+        ov.alpha_composite(mark, (x, SAFE["top"] - 10))
+        x += mark.width + 22
+    _spaced(g, (x, SAFE["top"] - 8), "WAMI RECORDS", montserrat(26, 700), WAMI_WHITE + (255,), 0.32)
+    _spaced(g, (x, SAFE["top"] + 26), "SOUND SYSTEM CULTURE", montserrat(15, 500), WAMI_MUTED + (255,), 0.3)
+
+    # Título (hasta 2 líneas) y artistas, bajo la portada
+    y = lay["cover_y"] + lay["side"] + 60          # deja lugar al pulso del bajo (zoom ~8%)
+    t = title.upper()
+    size_t = 64
+    f_t = montserrat(size_t, 800)
+    lines = wrap(g, t, f_t, R - L)
+    while (len(lines) > 2 or any(g.textlength(l, font=f_t) > R - L for l in lines)) and size_t > 40:
+        size_t -= 4
+        f_t = montserrat(size_t, 800)
+        lines = wrap(g, t, f_t, R - L)
+    for ln in lines[:2]:
+        g.text((L, y), ln, font=f_t, fill=WAMI_WHITE + (255,))
+        y += int(size_t * 1.05)
+    a = artist.upper()
+    f_a = montserrat(30, 600)
+    while _spaced_width(g, a, f_a, 0.12) > R - L and f_a.size > 20:
+        f_a = montserrat(f_a.size - 2, 600)
+    _spaced(g, (L, y + 8), a, f_a, WAMI_ORANGE + (255,), 0.12)
+    y += 8 + f_a.size + 22
+    g.rectangle((L, y, L + 64, y + 5), fill=WAMI_ORANGE + (255,))
+
+    # Botón de compra (BuyButton del design system): naranja, texto negro, esquinas rectas
+    main, _, sub = cta.partition(" · ")
+    bh_ = 86
+    by = SAFE["bottom"] - bh_ - 44
+    g.rectangle((L, by, R, by + bh_), fill=WAMI_ORANGE + (255,))
+    f_b = montserrat(30, 800)
+    label = (main or "Full track on Bandcamp").upper()
+    while _spaced_width(g, label, f_b, 0.1) > (R - L) - 130 and f_b.size > 20:
+        f_b = montserrat(f_b.size - 2, 800)
+    ty = by + (bh_ - f_b.size) // 2 - 4
+    tw = _spaced(g, (L + 30, ty), label, f_b, WAMI_BLACK + (255,), 0.1)
+    ax, ay = L + 30 + tw + 26, by + bh_ // 2                 # flecha dibujada (la fuente no trae →)
+    g.line((ax, ay, ax + 34, ay), fill=WAMI_BLACK + (255,), width=5)
+    g.polygon([(ax + 40, ay), (ax + 26, ay - 11), (ax + 26, ay + 11)], fill=WAMI_BLACK + (255,))
+    if sub:
+        _spaced(g, (L, by + bh_ + 14), sub.lower(), montserrat(22, 500), WAMI_MUTED + (255,), 0.06)
+    ov.save(out)

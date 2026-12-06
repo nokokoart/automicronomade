@@ -169,11 +169,16 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
     name, path, typ = (covers[release.id] if release.id in covers and (not bank or rng.random() < 0.6)
                        else rng.choice(bank))
     base_size = (int(size[0] * 1.18), int(size[1] * 1.18))
-    base = (visuals.cover_card(path, base_size, fg_ratio=0.86, cy=0.38) if typ == "cover"
-            else visuals.fill_image(path, base_size))
-
+    style = sc.get("style", "classic")
+    artist = release.artists or cfg["label"]["artist"]
     overlay = work / "overlay.png"
-    visuals.short_overlay(size, track.title, release.artists or cfg["label"]["artist"], cta, overlay)
+    if style == "wami" and typ == "cover":
+        base = visuals.wami_base(path, base_size, size)
+        visuals.wami_overlay(size, track.title, artist, cta, overlay)
+    else:
+        base = (visuals.cover_card(path, base_size, fg_ratio=0.86, cy=0.38) if typ == "cover"
+                else visuals.fill_image(path, base_size))
+        visuals.short_overlay(size, track.title, artist, cta, overlay)
     out = work / "short.mp4"
     visuals.bass_clip(base, size, fps, env, float(sc["bass_zoom"]), wav, overlay, out)
     return Rendered(video=out, thumbnail=None, seconds=audio.probe_seconds(out), visuals_used=[name]), start
