@@ -190,7 +190,13 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
     channel_id = buf.youtube_channel(chan.get("buffer_channel_id", ""))   # si falla, que sea antes de subir
     # Instagram no tiene "privado": solo sale cuando el Short de YouTube va público (o no listado).
     ig_on = bool((cfg["publish"].get("instagram") or {}).get("enabled")) and pub["visibility"] != "private"
-    ig_channel = buf.instagram_channel(chan.get("buffer_instagram_channel_id", "")) if ig_on else ""
+    ig_channel, ig_skip = "", ""
+    if ig_on:
+        try:                                    # Instagram sin conectar no debe frenar YouTube
+            ig_channel = buf.instagram_channel(chan.get("buffer_instagram_channel_id", ""))
+        except PublishError as e:
+            ig_on, ig_skip = False, str(e)
+            log(f"⚠ Instagram: {e}")
     cleanup_hosted(host, state)
     url, pid = host.upload(video, name)
     state.add_hosted(pid)
@@ -211,7 +217,7 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
             log(f"⚠ Instagram: {e}")
             out["instagram_error"] = str(e)
     else:
-        out["instagram"] = "omitido (YouTube en privado o instagram.enabled: false)"
+        out["instagram"] = f"omitido ({ig_skip or 'YouTube en privado o instagram.enabled: false'})"
     return out
 
 

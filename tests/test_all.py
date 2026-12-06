@@ -346,7 +346,7 @@ class Publishers(unittest.TestCase):
         post = next(x[1] for x in FakeServer.log if x[0] == "POST")
         yt = post["platforms"][0]
         self.assertEqual(yt["accountId"], "acc1")
-        self.assertEqual(yt["platformSpecificData"]["visibility"], "private")   # arranca privado por defecto
+        self.assertEqual(yt["platformSpecificData"]["visibility"], CFG["publish"]["visibility"])
         self.assertEqual(yt["platformSpecificData"]["categoryId"], "10")
         self.assertTrue(post["publishNow"])
         media = post["mediaItems"][0]
@@ -372,7 +372,7 @@ class Publishers(unittest.TestCase):
         self.assertEqual(inp["channelId"], "ch1")
         self.assertEqual(inp["mode"], "addToQueue")
         self.assertEqual(inp["assets"], [{"video": {"url": "http://x/pub/s.mp4"}}])
-        self.assertEqual(inp["metadata"]["youtube"]["privacy"], "private")
+        self.assertEqual(inp["metadata"]["youtube"]["privacy"], CFG["publish"]["visibility"])
         self.assertEqual(inp["metadata"]["youtube"]["title"], "T")
 
     def test_buffer_custom_schedule_sends_dueAt(self):
@@ -445,7 +445,7 @@ class ShortViaBuffer(unittest.TestCase):
         os.environ["CLOUDINARY_URL"] = self.cld_url
         os.environ["BUFFER_API_KEY"] = "k"
         self.state = State(Path(self.tmp.name) / f"st-{id(self)}.json")
-        self.md = {"title": "T", "description": "D", "tags": []}
+        self.md = {"title": "T", "description": "D", "ig_caption": "IG", "tags": []}
 
     def tearDown(self):
         os.environ.pop("CLOUDINARY_URL", None); os.environ.pop("BUFFER_API_KEY", None)
@@ -493,6 +493,19 @@ class ShortViaBuffer(unittest.TestCase):
         self.assertTrue(ig["metadata"]["instagram"]["shouldShareToFeed"])
         self.assertEqual(ig["assets"], creates[0]["assets"])          # el mismo video
         self.assertEqual(res["instagram"]["id"], "b1")
+
+    def test_youtube_still_publishes_if_instagram_not_connected(self):
+        pub = {**self.cfg["publish"], "visibility": "public"}
+        md = {**self.md, "ig_caption": "IG"}
+        import autotube.publish as P
+        orig = P.Buffer.instagram_channel
+        P.Buffer.instagram_channel = lambda self, wanted="": (_ for _ in ()).throw(P.PublishError("Hay 0 canales de instagram"))
+        try:
+            res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "noig", md, pub)
+        finally:
+            P.Buffer.instagram_channel = orig
+        self.assertEqual(res["id"], "b1")
+        self.assertIn("Hay 0 canales de instagram", res["instagram"])
 
 
 def meta_now() -> str:

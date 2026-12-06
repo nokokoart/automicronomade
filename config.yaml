@@ -71,7 +71,7 @@ short:
 
 publish:
   # Arrancá en private: revisás los primeros videos y después pasás a public.
-  visibility: private          # private | unlisted | public
+  visibility: public           # private | unlisted | public
   category_id: "10"            # Music
   made_for_kids: false
   contains_ai_visuals: false   # ponelo en true si los visuales son generados con IA y realistas
