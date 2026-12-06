@@ -259,10 +259,16 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", default="")
     ap.add_argument("--minutes", default="", help="solo pruebas: 'min,max' para el mix")
     ap.add_argument("--keep-work", action="store_true")
+    ap.add_argument("--no-instagram", action="store_true", help="publica solo en YouTube (sin story de Instagram)")
+    ap.add_argument("--delay-hours", default="", help="pisa publish.buffer.delay_hours (p. ej. 0.05 = ~3 minutos)")
     ap.add_argument("--template", default="", help="solo pruebas: fuerza una plantilla de Short (p. ej. soundsystem)")
     args = ap.parse_args(argv)
 
     cfg = load_yaml(Path(args.config))
+    if args.no_instagram:
+        cfg["publish"].setdefault("instagram", {})["enabled"] = False
+    if args.delay_hours:
+        cfg["publish"]["buffer"]["delay_hours"] = float(args.delay_hours)
     overrides = load_yaml(Path(args.releases)).get("releases", {})
     if args.visibility:
         cfg["publish"]["visibility"] = args.visibility

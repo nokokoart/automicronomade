@@ -14,6 +14,14 @@ on:
         type: choice
         options: [config, private, unlisted, public]
         default: config
+      instagram:
+        description: "Mandar también la story de Instagram"
+        type: boolean
+        default: true
+      delay_hours:
+        description: "Horas hasta que sale en Buffer (vacío = config; 0.05 = ya)"
+        type: string
+        default: ""
       template:
         description: "Plantilla (vacío = la que toca en la rotación)"
         type: choice
@@ -55,6 +63,8 @@ jobs:
         run: |
           ARGS=""
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
+          [ "${{ inputs.instagram }}" = "false" ] && ARGS="$ARGS --no-instagram"
+          D="${{ inputs.delay_hours }}"; [ -n "$D" ] && ARGS="$ARGS --delay-hours $D"
           T="${{ inputs.template }}"; [ -n "$T" ] && ARGS="$ARGS --template $T"
           V="${{ inputs.visibility }}"; [ -n "$V" ] && [ "$V" != "config" ] && ARGS="$ARGS --visibility $V"
           python -m autotube.run short $ARGS
