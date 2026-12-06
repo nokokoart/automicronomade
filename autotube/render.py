@@ -149,7 +149,7 @@ def make_thumbnail(r: Rendered, headline: str, sub: str, work: Path) -> Path:
 
 
 def render_short(track: Track, release: Release, cfg: dict, source: Source, work: Path,
-                 rng: random.Random, cta: str) -> tuple[Rendered, float]:
+                 rng: random.Random, cta: str, template: str | None = None) -> tuple[Rendered, float]:
     sc = cfg["short"]
     size, fps = tuple(sc["size"]), int(sc["fps"])
     work.mkdir(parents=True, exist_ok=True)
@@ -173,10 +173,12 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
     artist = release.artists or cfg["label"]["artist"]
     overlay = work / "overlay.png"
     if style == "wami" and typ == "cover":
-        base = visuals.wami_base(path, base_size, size, dim=float(sc.get("wami_bg_dim", 0.35)),
-                                 blur=float(sc.get("wami_bg_blur", 10)),
-                                 texture=sc.get("wami_bg", "halftone"))
-        visuals.wami_overlay(size, track.title, artist, cta, overlay)
+        from . import wami_templates
+        base = wami_templates.build(template or "trama", path, base_size, size, track.title, artist, cta, overlay,
+                                    dim=float(sc.get("wami_bg_dim", 0.35)), blur=float(sc.get("wami_bg_blur", 10)),
+                                    texture=sc.get("wami_bg", "halftone"))
+        log_tpl = template or "trama"
+        print(f"  plantilla: {log_tpl}", flush=True)
     else:
         base = (visuals.cover_card(path, base_size, fg_ratio=0.86, cy=0.38) if typ == "cover"
                 else visuals.fill_image(path, base_size))
