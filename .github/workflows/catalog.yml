@@ -18,4 +18,6 @@ jobs:
       - name: Listar catálogo
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
-        run: python -m autotube.run catalog | tee catalog.txt >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          python -m autotube.run catalog 2>&1 | tee catalog.txt >> "$GITHUB_STEP_SUMMARY"

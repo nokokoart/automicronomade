@@ -177,6 +177,27 @@ class LocalSource(Source):
         return out
 
 
+def parse_sa_json(raw: str) -> dict:
+    """Acepta el JSON tal cual (con BOM o espacios de más) o en base64; si no es la clave, lo dice claro."""
+    import base64
+    txt = raw.strip().lstrip("\ufeff").strip()
+    if not txt.startswith("{"):
+        try:
+            txt = base64.b64decode(txt, validate=True).decode("utf-8").strip()
+        except Exception:
+            pass
+    try:
+        info = json.loads(txt)
+    except json.JSONDecodeError:
+        info = None
+    if not isinstance(info, dict) or info.get("type") != "service_account" or "private_key" not in info:
+        raise RuntimeError(
+            "El secret GDRIVE_SA_JSON no tiene el contenido del archivo .json de la cuenta de servicio. "
+            "Tiene que ser TODO el texto del archivo (empieza con { y dice \"type\": \"service_account\"), "
+            "no el ID de la clave ni el email.")
+    return info
+
+
 class DriveSource(Source):
     """Lee Drive con una cuenta de servicio de solo lectura (secret GDRIVE_SA_JSON)."""
 
@@ -188,7 +209,7 @@ class DriveSource(Source):
         if not raw:
             raise RuntimeError("Falta el secret GDRIVE_SA_JSON (JSON de la cuenta de servicio).")
         creds = service_account.Credentials.from_service_account_info(
-            json.loads(raw), scopes=["https://www.googleapis.com/auth/drive.readonly"])
+            parse_sa_json(raw), scopes=["https://www.googleapis.com/auth/drive.readonly"])
         self.svc = build("drive", "v3", credentials=creds, cache_discovery=False)
         self.cfg, self.overrides = cfg, overrides
 

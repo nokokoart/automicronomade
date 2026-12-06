@@ -198,6 +198,17 @@ class Boost(unittest.TestCase):
             self.assertEqual(order[0], "prakaash")              # 20 días × 3 > 50 días × 1
 
 
+class ServiceAccountSecret(unittest.TestCase):
+    def test_rejects_key_id_and_accepts_real_json(self):
+        import base64
+        from autotube.sources import parse_sa_json
+        with self.assertRaisesRegex(RuntimeError, "no tiene el contenido"):
+            parse_sa_json("3a7b92dda8cf278890c59687794fe230012a9624")
+        good = '{"type": "service_account", "private_key": "x", "client_email": "a@b"}'
+        self.assertEqual(parse_sa_json("\ufeff  " + good + "\n")["client_email"], "a@b")
+        self.assertEqual(parse_sa_json(base64.b64encode(good.encode()).decode())["type"], "service_account")
+
+
 class FakeServer(BaseHTTPRequestHandler):
     log: list = []
     fail_post = False
