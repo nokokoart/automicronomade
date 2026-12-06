@@ -295,7 +295,7 @@ def _spaced_width(draw, text: str, fnt, tracking: float) -> int:
 def wami_layout(size: tuple[int, int]) -> dict:
     w, h = size
     side = 720
-    return {"cover_x": (w - side) // 2, "cover_y": 390, "side": side}
+    return {"cover_x": (w - side) // 2, "cover_y": 370, "side": side}
 
 
 def wami_base(cover: Path, base_size: tuple[int, int], size: tuple[int, int]) -> Image.Image:
@@ -338,11 +338,24 @@ def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: 
     t = title.upper()
     size_t = 64
     f_t = montserrat(size_t, 800)
-    lines = wrap(g, t, f_t, R - L)
-    while (len(lines) > 2 or any(g.textlength(l, font=f_t) > R - L for l in lines)) and size_t > 40:
+
+    def split(text: str, fnt) -> list[str]:
+        if g.textlength(text, font=fnt) <= R - L:
+            return [text]
+        if " (" in text:                                 # "PRAKAASH (WALLAR MIX)" → nombre / versión
+            head, tail = text.split(" (", 1)
+            return [head, "(" + tail]
+        return wrap(g, text, fnt, R - L)
+
+    lines = split(t, f_t)
+    if len(lines) > 1:
+        size_t = 54
+        f_t = montserrat(size_t, 800)
+        lines = split(t, f_t)
+    while (len(lines) > 2 or any(g.textlength(l, font=f_t) > R - L for l in lines)) and size_t > 36:
         size_t -= 4
         f_t = montserrat(size_t, 800)
-        lines = wrap(g, t, f_t, R - L)
+        lines = split(t, f_t)
     for ln in lines[:2]:
         g.text((L, y), ln, font=f_t, fill=WAMI_WHITE + (255,))
         y += int(size_t * 1.05)
@@ -357,7 +370,8 @@ def wami_overlay(size: tuple[int, int], title: str, artist: str, cta: str, out: 
     # Botón de compra (BuyButton del design system): naranja, texto negro, esquinas rectas
     main, _, sub = cta.partition(" · ")
     bh_ = 86
-    by = SAFE["bottom"] - bh_ - 44
+    by = max(SAFE["bottom"] - bh_ - 44, y + 5 + 30)          # nunca encima de la raya
+    by = min(by, SAFE["bottom"] - bh_ - 36)
     g.rectangle((L, by, R, by + bh_), fill=WAMI_ORANGE + (255,))
     f_b = montserrat(30, 800)
     label = (main or "Full track on Bandcamp").upper()
