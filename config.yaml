@@ -96,6 +96,9 @@ publish:
   cloudinary:
     api_base: "https://api.cloudinary.com/v1_1"
     folder: autotube
+    # Si el secret CLOUDINARY_URL tiene solo el API secret, se completa con estos dos (no son secretos).
+    cloud_name: "wx3vgxng"
+    api_key: "624458125227793"
     keep_days: 3               # se borran del hosting pasados estos días (Buffer ya lo bajó hace rato)
   # El mismo Short sale como Reel en el Instagram conectado en Buffer (@wamirecords).
   # Instagram no tiene "privado": mientras visibility sea private, el Reel NO se publica.

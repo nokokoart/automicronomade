@@ -112,6 +112,10 @@ class Cloudinary:
         if not raw:
             raise PublishError("Falta el secret CLOUDINARY_URL.")
         txt = raw.strip()
+        bare = re.sub(r"[^\x21-\x7e]", "", txt).strip("`'\"")
+        if re.fullmatch(r"[A-Za-z0-9_-]{20,40}", bare) and c.get("api_key") and c.get("cloud_name"):
+            # Se pegó solo el API secret: la API key y el cloud name (que no son secretos) vienen de config.yaml.
+            txt = f"cloudinary://{c['api_key']}:{bare}@{c['cloud_name']}"
         # Tolerante con lo que se pega: prefijo CLOUDINARY_URL=, comillas, backticks, caracteres invisibles.
         m = re.search(r"cloudinary://([^:@/\s<>`'\"]+):([^:@/\s<>`'\"]+)@([A-Za-z0-9_-]+)", txt)
         if not m:
