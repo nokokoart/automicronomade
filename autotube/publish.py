@@ -185,19 +185,28 @@ class Buffer:
             )["channels"]
         return self._channels
 
-    def channel(self, service: str, wanted: str = "", config_key: str = "") -> str:
+    def channel(self, service: str, wanted: str = "", config_key: str = "", name: str = "") -> str:
+        """Por id (si se da), si no por nombre exacto del canal en Buffer (sin mayúsculas), si no el único."""
         if wanted:
             return wanted
         found = [c for c in self.channels() if str(c.get("service", "")).lower() == service]
+        if name:
+            by_name = [c for c in found if str(c.get("name", "")).strip().lower() == name.strip().lower()]
+            if len(by_name) == 1:
+                return by_name[0]["id"]
+            names = ", ".join(c.get("name", "?") for c in found) or "ninguno"
+            raise PublishError(f"No encontré el canal de {service} '{name}' en Buffer (hay: {names}).")
         if len(found) != 1:
-            raise PublishError(f"Hay {len(found)} canales de {service} en Buffer; poné {config_key} en config.yaml.")
+            names = ", ".join(c.get("name", "?") for c in found) or "ninguno"
+            raise PublishError(f"Hay {len(found)} canales de {service} en Buffer ({names}); "
+                               f"poné el nombre en {config_key} de config.yaml.")
         return found[0]["id"]
 
-    def youtube_channel(self, wanted: str = "") -> str:
-        return self.channel("youtube", wanted, "buffer_channel_id")
+    def youtube_channel(self, wanted: str = "", name: str = "") -> str:
+        return self.channel("youtube", wanted, "buffer_channel_name", name)
 
-    def instagram_channel(self, wanted: str = "") -> str:
-        return self.channel("instagram", wanted, "buffer_instagram_channel_id")
+    def instagram_channel(self, wanted: str = "", name: str = "") -> str:
+        return self.channel("instagram", wanted, "buffer_instagram_channel_name", name)
 
     def _schedule(self, inp: dict) -> dict:
         if self.mode == "customScheduled":

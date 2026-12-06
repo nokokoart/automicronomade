@@ -42,8 +42,11 @@ selection:
 channels:
   - name: main
     zernio_account_id: ""
-    buffer_channel_id: ""
-    buffer_instagram_channel_id: ""   # vacío = el único Instagram conectado en Buffer (@wamirecords)
+    # En Buffer hay 2 YouTube (Micronomade Dub y WAMI Records): se elige por nombre, tal cual aparece en Buffer.
+    buffer_channel_name: "WAMI Records"
+    buffer_channel_id: ""             # opcional: pisa al nombre
+    buffer_instagram_channel_name: "" # vacío = el único Instagram conectado en Buffer (@wamirecords)
+    buffer_instagram_channel_id: ""
 
 audio:
   loudnorm: true               # parejo entre temas

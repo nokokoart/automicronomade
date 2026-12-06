@@ -187,13 +187,15 @@ def cleanup_hosted(host: Cloudinary, state: State) -> None:
 def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, name: str,
                              md: dict, pub: dict) -> dict:
     host, buf = Cloudinary(cfg), Buffer(cfg)
-    channel_id = buf.youtube_channel(chan.get("buffer_channel_id", ""))   # si falla, que sea antes de subir
+    channel_id = buf.youtube_channel(chan.get("buffer_channel_id", ""),   # si falla, que sea antes de subir
+                                     chan.get("buffer_channel_name", ""))
     # Instagram no tiene "privado": solo sale cuando el Short de YouTube va público (o no listado).
     ig_on = bool((cfg["publish"].get("instagram") or {}).get("enabled")) and pub["visibility"] != "private"
     ig_channel, ig_skip = "", ""
     if ig_on:
         try:                                    # Instagram sin conectar no debe frenar YouTube
-            ig_channel = buf.instagram_channel(chan.get("buffer_instagram_channel_id", ""))
+            ig_channel = buf.instagram_channel(chan.get("buffer_instagram_channel_id", ""),
+                                               chan.get("buffer_instagram_channel_name", ""))
         except PublishError as e:
             ig_on, ig_skip = False, str(e)
             log(f"⚠ Instagram: {e}")
@@ -233,7 +235,7 @@ def finish(args, state: State, entry: dict, out_dir: Path, work: Path, lines: li
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="autotube")
-    ap.add_argument("mode", choices=["catalog", "compilation", "short"])
+    ap.add_argument("mode", choices=["catalog", "compilation", "short", "channels"])
     ap.add_argument("--channel", default="")
     ap.add_argument("--dry-run", action="store_true", help="arma todo pero no publica ni toca el estado")
     ap.add_argument("--kind", choices=["album", "mix"], default="")
@@ -256,6 +258,18 @@ def main(argv=None) -> int:
     chan = next((c for c in cfg["channels"] if not args.channel or c["name"] == args.channel), None)
     if not chan:
         log(f"Canal '{args.channel}' no está en config.yaml"); return 2
+
+    if args.mode == "channels":                      # lista los canales conectados en Buffer
+        try:
+            chs = Buffer(cfg).channels()
+        except PublishError as e:
+            log(f"✖ {e}"); return 1
+        lines = ["### Canales en Buffer", "| nombre | red | id |", "|---|---|---|"]
+        lines += [f"| {c.get('name')} | {c.get('service')} | `{c.get('id')}` |" for c in chs]
+        for ln in lines:
+            log(ln)
+        summary(lines)
+        return 0
 
     if args.mode == "compilation" and not args.dry_run and cfg["publish"].get("long_publisher") == "none":
         msg = ("publish.long_publisher es 'none': Buffer no publica videos largos de YouTube, así que no armo "

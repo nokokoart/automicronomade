@@ -499,13 +499,25 @@ class ShortViaBuffer(unittest.TestCase):
         md = {**self.md, "ig_caption": "IG"}
         import autotube.publish as P
         orig = P.Buffer.instagram_channel
-        P.Buffer.instagram_channel = lambda self, wanted="": (_ for _ in ()).throw(P.PublishError("Hay 0 canales de instagram"))
+        P.Buffer.instagram_channel = lambda self, wanted="", name="": (_ for _ in ()).throw(P.PublishError("Hay 0 canales de instagram"))
         try:
             res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "noig", md, pub)
         finally:
             P.Buffer.instagram_channel = orig
         self.assertEqual(res["id"], "b1")
         self.assertIn("Hay 0 canales de instagram", res["instagram"])
+
+    def test_channel_by_name_with_two_youtubes(self):
+        from autotube.publish import Buffer
+        b = Buffer(self.cfg, api_key="k")
+        b._channels = [{"id": "y1", "name": "Micronomade Dub", "service": "youtube"},
+                       {"id": "y2", "name": "WAMI Records", "service": "youtube"},
+                       {"id": "f1", "name": "Wami Records", "service": "facebook"}]
+        self.assertEqual(b.youtube_channel(name="wami records"), "y2")
+        with self.assertRaisesRegex(PublishError, "Micronomade Dub, WAMI Records"):
+            b.youtube_channel()
+        with self.assertRaisesRegex(PublishError, "ninguno"):
+            b.instagram_channel()
 
 
 def meta_now() -> str:
