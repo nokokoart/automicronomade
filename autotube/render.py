@@ -174,7 +174,9 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
     overlay = work / "overlay.png"
     if style == "wami" and typ == "cover":
         from . import wami_templates
+        label = wami_templates.label_for(track.title, release.title, sc.get("wami_labels"))
         base = wami_templates.build(template or "trama", path, base_size, size, track.title, artist, cta, overlay,
+                                    label=label,
                                     dim=float(sc.get("wami_bg_dim", 0.35)), blur=float(sc.get("wami_bg_blur", 10)),
                                     texture=sc.get("wami_bg", "halftone"))
         log_tpl = template or "trama"

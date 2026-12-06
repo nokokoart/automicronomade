@@ -21,7 +21,8 @@ BRAND = V.ROOT_DIR / "assets" / "brand"
 CREAM = (232, 220, 200)          # crema de los textos secundarios de las piezas "Out now"
 PAPER_INK = (17, 17, 17)
 PAPER_MUTED = (92, 92, 92)
-TEMPLATES = ("trama", "outnow", "papel", "blueprint")
+TEMPLATES = ("trama", "catalogo", "papel", "blueprint")
+ALIASES = {"outnow": "catalogo"}   # nombre viejo de "catalogo"
 
 
 # ----------------------------------------------------------------- utilidades
@@ -108,26 +109,45 @@ def scaled_box(size, base_size, x, y, side):
     return (x * sx, y * sy, int(side * sx))
 
 
-def label_for(title: str) -> str:
-    opts = ["OUT NOW", "NEW RELEASE", "FEATURED", "NEW DROP"]
+# El robot re-promociona catálogo: nunca "OUT NOW / NEW RELEASE", que mentiría sobre temas viejos.
+CATALOG_LABELS = ["FROM THE WAMI CATALOG", "STILL ON REPEAT", "WAMI CLASSIC", "DIG THE CATALOG"]
+
+
+def _norm(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", t or "") if not unicodedata.combining(c)).lower()
+
+
+def label_for(title: str, release_title: str = "", labels: dict | None = None) -> str:
+    """Rótulo de la pieza: uno destacado si el tema figura en labels.highlight (p. ej. el más vendido),
+    si no, uno de catálogo elegido de forma estable por título."""
+    labels = labels or {}
+    hay = _norm(f"{title} {release_title}")
+    for key, text in (labels.get("highlight") or {}).items():
+        if _norm(key) in hay:
+            return text.upper()
+    opts = [o.upper() for o in (labels.get("catalog") or CATALOG_LABELS)]
     return opts[int(hashlib.md5(title.encode()).hexdigest(), 16) % len(opts)]
 
 
-# ----------------------------------------------------------------- OUT NOW (papel negro)
-def base_outnow(cover, base_size, size):
+# ----------------------------------------------------------------- CATÁLOGO (papel negro)
+def base_catalogo(cover, base_size, size):
     b = texture("paper_black", base_size)
     paste_cover(b, cover, scaled_box(size, base_size, 220, 470, 640))
     return b
 
 
-def overlay_outnow(size, title, artist, cta, out):
+def overlay_catalogo(size, title, artist, cta, out, label="WAMI CLASSIC"):
     w, h = size
     ov = Image.new("RGBA", size, (0, 0, 0, 0))
     g = ImageDraw.Draw(ov)
     m = mark(84)
     if m:
         ov.alpha_composite(m, ((w - m.width) // 2, V.SAFE["top"] - 6))
-    centered(g, 372, label_for(title), V.montserrat(40, 800), V.WAMI_WHITE + (255,), w, 0.06)
+    fl = 40
+    while fl > 26 and V._spaced_width(g, label, V.montserrat(fl, 800), 0.06) > 780:
+        fl -= 2
+    centered(g, 372 + (40 - fl) // 2, label, V.montserrat(fl, 800), V.WAMI_WHITE + (255,), w, 0.06)
     f, lines = fit_lines(g, title.upper(), lambda s: V.montserrat(s, 800), 72, 44, 780)
     y = 1160
     for ln in lines:
@@ -135,12 +155,12 @@ def overlay_outnow(size, title, artist, cta, out):
         y += int(f.size * 1.02)
     fa, la = fit_lines(g, artist, lambda s: V.montserrat(s, 600), 34, 24, 780, 1)
     centered(g, y + 10, la[0], fa, CREAM + (255,), w)
-    # botón contorno redondeado, como en las piezas "LISTEN ON BANDCAMP"
+    # botón contorno redondeado (forma de las piezas de lanzamiento), con texto de compra
     bw, bh_ = 560, 84
     bx, by = (w - bw) // 2, 1350
     g.rounded_rectangle((bx, by, bx + bw, by + bh_), radius=bh_ // 2, outline=V.WAMI_ORANGE + (255,), width=4)
     fb = V.montserrat(28, 700)
-    centered(g, by + (bh_ - 28) // 2 - 4, "LISTEN ON BANDCAMP", fb, V.WAMI_ORANGE + (255,), w, 0.04)
+    centered(g, by + (bh_ - 28) // 2 - 4, "BUY ON BANDCAMP", fb, V.WAMI_ORANGE + (255,), w, 0.04)
     sub = cta.partition(" · ")[2] or "wami.bandcamp.com"
     centered(g, by + bh_ + 16, sub.lower(), V.montserrat(22, 500), CREAM + (255,), w)
     ov.save(out)
@@ -240,10 +260,12 @@ def overlay_blueprint(size, title, artist, cta, out):
 
 
 # ----------------------------------------------------------------- despacho
-def build(template: str, cover: Path, base_size, size, title, artist, cta, overlay_out: Path, **kw):
-    if template == "outnow":
-        base = base_outnow(cover, base_size, size)
-        overlay_outnow(size, title, artist, cta, overlay_out)
+def build(template: str, cover: Path, base_size, size, title, artist, cta, overlay_out: Path,
+          label: str | None = None, **kw):
+    template = ALIASES.get(template, template)
+    if template == "catalogo":
+        base = base_catalogo(cover, base_size, size)
+        overlay_catalogo(size, title, artist, cta, overlay_out, label or label_for(title))
     elif template == "papel":
         base = base_papel(cover, base_size, size)
         overlay_papel(size, title, artist, cta, overlay_out)

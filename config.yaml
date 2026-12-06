@@ -67,7 +67,12 @@ compilation:
 short:
   style: wami                  # wami = design system de Wami Records (negro, naranja, Montserrat) | classic
   # Plantillas del design system de Wami; rotan una por día en este orden.
-  wami_templates: [trama, outnow, papel, blueprint]
+  wami_templates: [trama, catalogo, papel, blueprint]
+  # Rótulos de la plantilla "catalogo". Es re-promoción de catálogo: nada de "OUT NOW" / "NEW RELEASE".
+  wami_labels:
+    highlight:                     # si el tema/release contiene la clave, usa este rótulo
+      prakaash: "TOP SELLER ON BANDCAMP"
+    catalog: ["FROM THE WAMI CATALOG", "STILL ON REPEAT", "WAMI CLASSIC", "DIG THE CATALOG"]
   wami_bg: halftone            # fondo hecho con la portada: halftone (trama de puntos naranja) | blur
   wami_bg_dim: 0.35            # cuánto se oscurece el fondo (0 = tal cual, 1 = negro)
   wami_bg_blur: 10             # solo para wami_bg: blur (px a 1080 de ancho)

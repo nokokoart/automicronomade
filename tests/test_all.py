@@ -569,3 +569,14 @@ class LongVideosDisabled(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepromoLabels(unittest.TestCase):
+    def test_no_launch_wording(self):
+        from autotube import wami_templates as T
+        labels = {"highlight": {"prakaash": "Top seller on Bandcamp"}}
+        self.assertEqual(T.label_for("Prakaash (Wallar Mix)", "Prakaash", labels), "TOP SELLER ON BANDCAMP")
+        for t in ["Sun is Shining", "Pipón", "Prendo One", "Ekilibra la Balanza", "Africa"]:
+            lab = T.label_for(t, "", labels)
+            self.assertNotIn("NEW", lab); self.assertNotIn("OUT NOW", lab)
+        self.assertEqual(T.ALIASES["outnow"], "catalogo")
