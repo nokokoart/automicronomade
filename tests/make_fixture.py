@@ -123,6 +123,7 @@ def main(dest: Path, long: bool = False) -> None:
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
     cfg["source"].update(type="local", local_root=str(music))
     cfg["source"]["min_track_seconds"] = 30
+    cfg["label"]["bandcamp_autolink"] = False      # las pruebas no salen a internet
     if long:       # configuración de producción real (1080p, loops de 24 s, bloques de 3 min)
         (dest / "config.test.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
         print("fixture largo listo en", dest)

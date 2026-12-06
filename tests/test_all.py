@@ -21,9 +21,10 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from autotube import meta
+from autotube import bandcamp, meta
 from autotube.publish import Buffer, Cloudinary, PublishError, Zernio
-from autotube.run import main as run_main, publish_short_via_buffer, spread_by_release
+from autotube.run import (main as run_main, boost_for, order_by_freshness, publish_short_via_buffer,
+                          spread_by_release)
 from autotube.sources import FileRef, Release, Track, parse_release_name, parse_track_name, build_release
 from autotube.state import State
 
@@ -117,6 +118,84 @@ class Selection(unittest.TestCase):
             p.write_text("{no es json", encoding="utf-8")
             State(p)                                    # un estado corrupto no debe romper
             self.assertTrue(p.with_suffix(".corrupt.json").exists())
+
+
+# Recorte real (simplificado) de wami.bandcamp.com/music: grilla visible + resto en data-client-items.
+BC_PAGE = """
+<ol id="music-grid" data-client-items="[{&quot;title&quot;:&quot;Africa - Wallar &amp; Scratch B&quot;,&quot;page_url&quot;:&quot;/album/africa-wallar-scratch-b&quot;},
+ {&quot;title&quot;:&quot;Dub &amp; Reggae Compilation #1 by WAMI&quot;,&quot;page_url&quot;:&quot;/album/dub-reggae-compilation-1-by-wami&quot;}]">
+<li class="music-grid-item"><a href="/album/prakaash-wallar-scratch-b"><div class="art"></div>
+  <p class="title">Prakaash (Wallar &amp; Scratch B)</p></a></li>
+<li class="music-grid-item"><a href="/track/prendo-one-micronomade-ft-danka-desh"><div class="art"></div>
+  <p class="title">Prendo One - Micronomade ft. Danka Desh <span class="artist-override">Wami</span></p></a></li>
+<li class="music-grid-item"><a href="/album/galaxias"><p class="title">Galaxias</p></a></li>
+</ol>"""
+
+
+class BandcampLinks(unittest.TestCase):
+    def setUp(self):
+        self.cat = bandcamp.parse_music_page(BC_PAGE, "https://wami.bandcamp.com")
+
+    def test_parses_grid_and_client_items(self):
+        urls = {i.url for i in self.cat}
+        self.assertIn("https://wami.bandcamp.com/album/prakaash-wallar-scratch-b", urls)
+        self.assertIn("https://wami.bandcamp.com/album/africa-wallar-scratch-b", urls)
+        self.assertIn("https://wami.bandcamp.com/track/prendo-one-micronomade-ft-danka-desh", urls)
+        self.assertEqual(len(self.cat), 5)
+        prendo = next(i for i in self.cat if "prendo" in i.url)
+        self.assertEqual(prendo.title, "Prendo One - Micronomade ft. Danka Desh")   # sin el "Wami" del override
+
+    def test_release_matching(self):
+        self.assertEqual(bandcamp.release_url("Prakaash", "Wallar & Scratch B", self.cat),
+                         "https://wami.bandcamp.com/album/prakaash-wallar-scratch-b")
+        self.assertEqual(bandcamp.release_url("Galaxias", "Micronomade & Wallar", self.cat),
+                         "https://wami.bandcamp.com/album/galaxias")
+        self.assertEqual(bandcamp.release_url("Algo Que No Está", "Nadie", self.cat), "")
+
+    def test_track_matching_only_singles(self):
+        self.assertTrue(bandcamp.track_url("Prendo One", self.cat).endswith("/track/prendo-one-micronomade-ft-danka-desh"))
+        self.assertEqual(bandcamp.track_url("Prakaash (Scratch B Mix)", self.cat), "")   # está dentro de un álbum
+
+    def test_short_meta_puts_buy_link_first_and_credits_real_artists(self):
+        rel = Release("r", "Wami - Prakaash - Wallar & Scratch B", "Prakaash", "Wallar & Scratch B",
+                      bandcamp_url="https://wami.bandcamp.com/album/prakaash-wallar-scratch-b")
+        tr = Track(FileRef("t", "x.wav"), "r", "Prakaash", 1, "Prakaash (Scratch B Mix)")
+        m = meta.short_meta(tr, rel, CFG, 0)
+        first = m["description"].splitlines()[0]
+        self.assertTrue(first.startswith("💿 Comprá"))
+        self.assertIn("/album/prakaash-wallar-scratch-b?utm_source=youtube", first)
+        self.assertIn("Wallar & Scratch B", m["title"])
+        self.assertNotIn("Micronomade Dub", m["title"])
+        self.assertTrue(m["bandcamp_direct"])
+
+    def test_short_meta_track_url_overrides(self):
+        rel = Release("r", "f", "Prendo One", "Micronomade ft. Danka Desh")
+        tr = Track(FileRef("t", "x.wav"), "r", "Prendo One", 1, "Prendo One")
+        m = meta.short_meta(tr, rel, CFG, 0, url="https://wami.bandcamp.com/track/prendo-one")
+        self.assertIn("https://wami.bandcamp.com/track/prendo-one?utm_source", m["link"])
+        self.assertEqual(rel.bandcamp_url, "")                  # no ensucia el release original
+
+
+class Boost(unittest.TestCase):
+    def test_boost_rules(self):
+        self.assertEqual(boost_for(CFG, "Prakaash Dub (Wallar Cut)", "Prakaash"), 3.0)
+        self.assertEqual(boost_for(CFG, "PRAKÁASH", ""), 3.0)
+        self.assertEqual(boost_for(CFG, "Galaxias", "Galaxias"), 1.0)
+
+    def test_boosted_goes_first_when_unused_and_returns_sooner(self):
+        from datetime import datetime, timedelta, timezone
+        with tempfile.TemporaryDirectory() as d:
+            s = State(Path(d) / "s.json")
+            items = ["normal", "prakaash"]
+            order = order_by_freshness(items, lambda x: x, s, "tracks", random.Random(1),
+                                       boost_fn=lambda x: 3 if x == "prakaash" else 1)
+            self.assertEqual(order[0], "prakaash")
+            now = datetime.now(timezone.utc)
+            s.data["tracks"]["prakaash"] = {"last": (now - timedelta(days=20)).isoformat()}
+            s.data["tracks"]["normal"] = {"last": (now - timedelta(days=50)).isoformat()}
+            order = order_by_freshness(items, lambda x: x, s, "tracks", random.Random(1),
+                                       boost_fn=lambda x: 3 if x == "prakaash" else 1)
+            self.assertEqual(order[0], "prakaash")              # 20 días × 3 > 50 días × 1
 
 
 class FakeServer(BaseHTTPRequestHandler):

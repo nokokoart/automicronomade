@@ -71,17 +71,26 @@ def compilation_meta(kind: str, tracks_with_start: list[tuple[float, Track]], re
     }
 
 
-def short_meta(track: Track, release: Release, cfg: dict, counter: int) -> dict:
-    label, artist = cfg["label"]["name"], cfg["label"]["artist"]
+def short_meta(track: Track, release: Release, cfg: dict, counter: int, url: str = "") -> dict:
+    label = cfg["label"]["name"]
+    artist = release.artists or cfg["label"]["artist"]       # crédito real del tema (no siempre es Micronomade)
+    if url:
+        release = Release(id=release.id, folder_name=release.folder_name, title=release.title,
+                          artists=release.artists, bandcamp_url=url)
     link = bandcamp_link(cfg, release, "short", slug(track.title))
+    direct = bool(release.bandcamp_url)
     tmpl = pick_template(cfg["meta"]["title_templates"]["short"], counter)
     title = _title(tmpl, track=track.title, artist=artist, label=label)
+    buy = (f"💿 Comprá «{track.title}» en Bandcamp / Buy it on Bandcamp → {link}" if direct
+           else f"💿 Tema completo en Bandcamp / Full track on Bandcamp → {link}")
     desc = "\n".join([
+        buy, "",
         f"🎧 {track.title} — {release.title}",
-        f"Tema completo / full track → {link}", "",
-        f"{label} · {artist}", "",
+        f"{artist} · {label}", "",
+        cfg["label"].get("tagline_es", ""), cfg["label"].get("tagline_en", ""), "",
         " ".join(cfg["meta"]["hashtags"] + ["#shorts"]),
     ])
+    desc = re.sub(r"\n{3,}", "\n\n", desc)
     domain = re.sub(r"^https?://", "", cfg["label"]["bandcamp_url"]).rstrip("/")
     return {"title": title, "description": desc, "tags": cfg["meta"]["tags"], "link": link,
-            "cta": f"Tema completo en Bandcamp · {domain}"}
+            "bandcamp_direct": direct, "cta": f"Comprá el tema completo · {domain}"}
