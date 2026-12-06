@@ -5,6 +5,11 @@
       "count": 1,
       "last": "2026-12-06T20:23:05+00:00",
       "label": "Prakaash (Wallar Mix)"
+    },
+    "1pZdUsAs20u8SRTVcQzpZZJmAH_q578CQ": {
+      "count": 1,
+      "last": "2026-12-06T23:20:47+00:00",
+      "label": "Prakaash (Scratch B Mix)"
     }
   },
   "history": [
@@ -32,15 +37,37 @@
           "due": "2026-12-06T23:23:04.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-06T23:20:47+00:00",
+      "mode": "short",
+      "title": "Prakaash (Scratch B Mix) | Wallar & Scratch B · steppa for the low end #shorts",
+      "seconds": 23,
+      "visuals": [
+        "cover:Prakaash"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b15edcf68318216fab616c8",
+        "due": "2026-12-06T23:23:47.000Z",
+        "hosted": "autotube/2026-12-06-short-2",
+        "instagram": "omitido (YouTube en privado o instagram.enabled: false)"
+      }
     }
   ],
   "counters": {
-    "short": 1
+    "short": 2
   },
   "hosted": [
     {
       "id": "autotube/2026-12-06-short-1",
       "at": "2026-12-06T20:23:03+00:00"
+    },
+    {
+      "id": "autotube/2026-12-06-short-2",
+      "at": "2026-12-06T23:20:47+00:00"
     }
   ]
 }
