@@ -104,6 +104,7 @@ publish:
   # Instagram no tiene "privado": mientras visibility sea private, el Reel NO se publica.
   instagram:
     enabled: true
+    reel: false                  # en @wamirecords solo Stories (pedido de Cristian, dic 2026)
     # Story con botón de compra: Instagram no deja poner el sticker de enlace en publicaciones automáticas,
     # así que Buffer te manda una notificación al celular con el video y el link listos para pegar.
     story_reminder: true

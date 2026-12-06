@@ -497,6 +497,9 @@ class ShortViaBuffer(unittest.TestCase):
         self.assertIn("omitido", res["instagram"])
 
     def test_public_short_also_goes_to_instagram_as_reel(self):
+        import copy
+        self.cfg = copy.deepcopy(self.cfg)
+        self.cfg["publish"]["instagram"]["reel"] = True
         pub = {**self.cfg["publish"], "visibility": "public"}
         md = {**self.md, "ig_caption": "IG caption", "story_link": "https://x/b?utm_medium=ig_story"}
         res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "pub", md, pub)
@@ -538,6 +541,19 @@ class ShortViaBuffer(unittest.TestCase):
             b.youtube_channel()
         with self.assertRaisesRegex(PublishError, "ninguno"):
             b.instagram_channel()
+
+    def test_instagram_only_story_when_reel_off(self):
+        import copy
+        self.cfg = copy.deepcopy(self.cfg)
+        self.cfg["publish"]["instagram"].update({"reel": False, "story_reminder": True})
+        pub = {**self.cfg["publish"], "visibility": "public"}
+        md = {**self.md, "story_link": "https://x/b?utm_medium=ig_story"}
+        res = publish_short_via_buffer(self.cfg, {}, self.state, self.video, "solo-story", md, pub)
+        creates = [x[1]["variables"]["input"] for x in FakeServer.log if x[0] == "GQL" and "CreatePost" in x[1]["query"]]
+        types = [c.get("metadata", {}).get("instagram", {}).get("type") for c in creates]
+        self.assertNotIn("reel", types)
+        self.assertIn("story", types)
+        self.assertIn("sin Reel", res["instagram"])
 
 
 def meta_now() -> str:

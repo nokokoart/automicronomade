@@ -212,13 +212,17 @@ def publish_short_via_buffer(cfg: dict, chan: dict, state: State, video: Path, n
         state.drop_hosted(pid)
         raise
     out = {**res, "hosted": pid}
-    if ig_on:
+    ig_cfg = cfg["publish"].get("instagram") or {}
+    if ig_on and ig_cfg.get("reel", True):
         try:
             out["instagram"] = buf.post_reel(ig_channel, url, md, pub)
         except PublishError as e:               # YouTube ya salió: Instagram no frena la corrida
             log(f"⚠ Instagram: {e}")
             out["instagram_error"] = str(e)
-        if (cfg["publish"].get("instagram") or {}).get("story_reminder") and md.get("story_link"):
+    elif ig_on:
+        out["instagram"] = "sin Reel (instagram.reel: false)"
+    if ig_on:
+        if ig_cfg.get("story_reminder") and md.get("story_link"):
             try:
                 out["instagram_story"] = buf.post_story_reminder(ig_channel, url, md)
             except PublishError as e:
