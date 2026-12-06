@@ -67,7 +67,7 @@ compilation:
 short:
   style: wami                  # wami = design system de Wami Records (negro, naranja, Montserrat) | classic
   # Plantillas del design system de Wami; rotan una por día en este orden.
-  wami_templates: [trama, catalogo, papel, blueprint]
+  wami_templates: [trama, soundsystem, catalogo, papel, blueprint]   # una por día, en este orden
   # Rótulos de la plantilla "catalogo". Es re-promoción de catálogo: nada de "OUT NOW" / "NEW RELEASE".
   wami_labels:
     highlight:                     # si el tema/release contiene la clave, usa este rótulo

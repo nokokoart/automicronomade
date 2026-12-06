@@ -259,6 +259,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", default="")
     ap.add_argument("--minutes", default="", help="solo pruebas: 'min,max' para el mix")
     ap.add_argument("--keep-work", action="store_true")
+    ap.add_argument("--template", default="", help="solo pruebas: fuerza una plantilla de Short (p. ej. soundsystem)")
     args = ap.parse_args(argv)
 
     cfg = load_yaml(Path(args.config))
@@ -341,7 +342,7 @@ def main(argv=None) -> int:
                                     url=bcmod.track_url(track.title, bc_catalog) if bc_catalog else "")
             tpls = list(cfg["short"].get("wami_templates") or ["trama"])
             r, start = render.render_short(track, rel, cfg, source, work, rng, md["cta"],
-                                           template=tpls[counter % len(tpls)])
+                                           template=args.template or tpls[counter % len(tpls)])
             md["window_start"] = round(start, 1)
             video, thumb = r.video, None
             marks = [("tracks", track.id, track.title)]

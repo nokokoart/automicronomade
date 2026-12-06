@@ -580,3 +580,18 @@ class RepromoLabels(unittest.TestCase):
             lab = T.label_for(t, "", labels)
             self.assertNotIn("NEW", lab); self.assertNotIn("OUT NOW", lab)
         self.assertEqual(T.ALIASES["outnow"], "catalogo")
+
+
+class SoundsystemTemplate(unittest.TestCase):
+    def test_photos_exist_and_build(self):
+        import tempfile
+        from PIL import Image
+        from autotube import wami_templates as T
+        for name in T.PHOTOS:
+            self.assertTrue((T.BRAND / "photos" / name).exists(), name)
+        with tempfile.TemporaryDirectory() as d:
+            cov = Path(d) / "c.jpg"; Image.new("RGB", (600, 600), (200, 80, 40)).save(cov)
+            base = T.build("soundsystem", cov, (1274, 2265), (1080, 1920), "Prakaash (Wallar Mix)",
+                           "Wallar & Scratch B", "Full track on Bandcamp · wami.bandcamp.com", Path(d) / "o.png")
+            self.assertEqual(base.size, (1274, 2265))
+            self.assertEqual(Image.open(Path(d) / "o.png").size, (1080, 1920))

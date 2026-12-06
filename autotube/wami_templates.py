@@ -21,7 +21,7 @@ BRAND = V.ROOT_DIR / "assets" / "brand"
 CREAM = (232, 220, 200)          # crema de los textos secundarios de las piezas "Out now"
 PAPER_INK = (17, 17, 17)
 PAPER_MUTED = (92, 92, 92)
-TEMPLATES = ("trama", "catalogo", "papel", "blueprint")
+TEMPLATES = ("trama", "catalogo", "papel", "blueprint", "soundsystem")
 ALIASES = {"outnow": "catalogo"}   # nombre viejo de "catalogo"
 
 
@@ -259,6 +259,84 @@ def overlay_blueprint(size, title, artist, cta, out):
     ov.save(out)
 
 
+# ----------------------------------------------------------------- SOUND SYSTEM (foto de bafles que late)
+# Fotos de las piezas de Wami, recortadas sin logos ni textos. offset = dónde cae el borde de arriba
+# de la foto (en px del cuadro 1080x1920) para que los bafles queden en la parte de arriba.
+PHOTOS = {"ss_stack.jpg": 320, "ss_bw.jpg": 110, "ss_siren.jpg": -20}
+
+
+def photo_for(title: str) -> str:
+    names = sorted(PHOTOS)
+    return names[int(hashlib.md5(("ss" + title).encode()).hexdigest(), 16) % len(names)]
+
+
+def base_soundsystem(cover, base_size, size, title=""):
+    w, h = size
+    name = photo_for(title)
+    ph = Image.open(BRAND / "photos" / name).convert("RGB")
+    ph = ph.resize((w, int(ph.height * w / ph.width)), Image.LANCZOS)
+    off = PHOTOS[name]
+    edge = 140                                                 # funde los bordes de la foto con negro
+    mask = Image.new("L", ph.size, 255)
+    md = ImageDraw.Draw(mask)
+    for i in range(edge):
+        a = int(255 * i / edge)
+        if off > 0:
+            md.line((0, i, ph.width, i), fill=a)
+        md.line((0, ph.height - 1 - i, ph.width, ph.height - 1 - i), fill=a)
+    b = Image.new("RGB", size, (8, 8, 8))
+    b.paste(ph, (0, off), mask)
+    return b.resize(base_size, Image.LANCZOS)
+
+
+def overlay_soundsystem(size, title, artist, cta, out, cover=None, label="WAMI CLASSIC"):
+    w, h = size
+    ov = Image.new("RGBA", size, (0, 0, 0, 0))
+    shade = Image.new("L", (1, h), 0)                          # oscuro arriba (rótulo) y abajo (texto)
+    for y in range(h):
+        top = max(0.0, 1 - y / 560) * 0.85
+        bot = min(1.0, max(0.0, (y - 860) / 300)) * 0.93
+        shade.putpixel((0, y), int(255 * max(top, bot)))
+    ov.paste(Image.new("RGBA", size, (0, 0, 0, 255)), (0, 0), shade.resize(size))
+    g = ImageDraw.Draw(ov)
+    m = mark(84)
+    if m:
+        ov.alpha_composite(m, ((w - m.width) // 2, V.SAFE["top"] - 6))
+    fl = 40
+    while fl > 26 and V._spaced_width(g, label, V.montserrat(fl, 800), 0.06) > 780:
+        fl -= 2
+    centered(g, 372 + (40 - fl) // 2, label, V.montserrat(fl, 800), V.WAMI_WHITE + (255,), w, 0.06)
+    L, R, top = 150, 930, 1100
+    side = 236
+    if cover:
+        art = Image.open(cover).convert("RGB")
+        c = min(art.size)
+        art = art.crop(((art.width - c) // 2, (art.height - c) // 2, (art.width + c) // 2, (art.height + c) // 2))
+        ov.paste(art.resize((side, side), Image.LANCZOS), (L, top))
+    tx = L + side + 34
+    f, lines = fit_lines(g, title.upper(), lambda s: V.montserrat(s, 800), 54, 30, R - tx)
+    y = top + 4
+    for ln in lines:
+        g.text((tx, y), ln, font=f, fill=V.WAMI_WHITE + (255,))
+        y += int(f.size * 1.08)
+    fa, la = fit_lines(g, artist, lambda s: V.montserrat(s, 600), 28, 20, R - tx, 2)
+    for ln in la:
+        g.text((tx, y + 8), ln, font=fa, fill=V.WAMI_ORANGE + (255,))
+        y += int(fa.size * 1.2)
+    by, bh_ = 1378, 82                                         # botón recto de compra
+    g.rectangle((L, by, R, by + bh_), fill=V.WAMI_ORANGE + (255,))
+    fb = V.montserrat(30, 800)
+    tw = V._spaced_width(g, "BUY ON BANDCAMP", fb, 0.1)
+    x0 = (w - tw - 66) // 2
+    V._spaced(g, (x0, by + (bh_ - 30) // 2 - 4), "BUY ON BANDCAMP", fb, V.WAMI_BLACK + (255,), 0.1)
+    ax, ay = x0 + tw + 26, by + bh_ // 2
+    g.line((ax, ay, ax + 34, ay), fill=V.WAMI_BLACK + (255,), width=5)
+    g.polygon([(ax + 40, ay), (ax + 26, ay - 11), (ax + 26, ay + 11)], fill=V.WAMI_BLACK + (255,))
+    sub = cta.partition(" · ")[2] or "wami.bandcamp.com"
+    centered(g, by + bh_ + 16, sub.lower(), mono(22, 500), CREAM + (255,), w, 0.04)
+    ov.save(out)
+
+
 # ----------------------------------------------------------------- despacho
 def build(template: str, cover: Path, base_size, size, title, artist, cta, overlay_out: Path,
           label: str | None = None, **kw):
@@ -266,6 +344,9 @@ def build(template: str, cover: Path, base_size, size, title, artist, cta, overl
     if template == "catalogo":
         base = base_catalogo(cover, base_size, size)
         overlay_catalogo(size, title, artist, cta, overlay_out, label or label_for(title))
+    elif template == "soundsystem":
+        base = base_soundsystem(cover, base_size, size, title)
+        overlay_soundsystem(size, title, artist, cta, overlay_out, cover, label or label_for(title))
     elif template == "papel":
         base = base_papel(cover, base_size, size)
         overlay_papel(size, title, artist, cta, overlay_out)
