@@ -76,7 +76,8 @@ class Metadata(unittest.TestCase):
                                   [self.rel], 3900, CFG, 0)
         lines = m["description"].splitlines()
         self.assertTrue(lines[0].startswith("🎧"))
-        self.assertIn("https://wami.bandcamp.com?utm_source=youtube&utm_medium=compilation&utm_campaign=galaxias", lines[0])
+        self.assertIn("https://wami.bandcamp.com", lines[0])
+        self.assertNotIn("utm_", lines[0])                          # link limpio: YouTube no lo corta
         self.assertIn("00:00 A", m["description"])
         self.assertIn("01:35 B", m["description"])
         self.assertIn("1:01:40 C", m["description"])
