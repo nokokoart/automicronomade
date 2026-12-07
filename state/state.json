@@ -1,5 +1,46 @@
 {
-  "releases": {},
+  "releases": {
+    "1NiH0NWGyOvmLkXY9Bk0emc9g-ar6OEhU": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Africa"
+    },
+    "1g2t16NpIvX9YMFQNjcejrK0ra6j5xCyM": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "No Nah Dem"
+    },
+    "1loBK0zpCZRr0Xmp-2uPAgYsAkuoOcM0C": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Wallar & Benjaminz"
+    },
+    "1_-NFh8S-jgyDfuEVVmBMJTyg8pMo48Je": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Balance"
+    },
+    "1fYhMgIGvtqPCTFSjoDX7Jtf2t2zNyice": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Micronomade meets Sustrai Labea (Don Camilo- Sr. Wilson- Peter Youthman- Bly Shei- Rebel I)"
+    },
+    "1Mjh6VHTuZvnJuwa--Kr6wpW7Dd9zK747": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Equality"
+    },
+    "1DpFC4OI4ClzyKW9YQIKky3IejqSAVfsj": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "The World is Dubbing (Remixes & Dubs)"
+    },
+    "1qBP9Ps3-sMscYPmpWkXtOd3BhKh6R2fw": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Universe"
+    }
+  },
   "tracks": {
     "1l8jMvZ89l3EOm4DjcDXlN1km3-oTcstL": {
       "count": 1,
@@ -10,6 +51,46 @@
       "count": 1,
       "last": "2026-12-06T23:20:47+00:00",
       "label": "Prakaash (Scratch B Mix)"
+    },
+    "1Frx41TeTz7WMIsT1dVskt6Norzq6mG1-": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Africa Dub - Wallar Cut"
+    },
+    "1YKTZm2D4Sl9Yf0Jshr0xKpGov7ZHHWtF": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "No Nah Dem"
+    },
+    "1x_KhVGC_fvbnHG7ZqcvnbL3CIgKFABT0": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Raw Island"
+    },
+    "1lAQM6Z9uiV6BpCZoZDqfEywj-D1z5whe": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Balance Dub - (Jah Chico Dub)"
+    },
+    "1rB9lQp0Syj7mAjn7X3Tf3cAaNpUSuZqo": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Run & Tell Everyone Dubplate"
+    },
+    "1LiY06PSdA2KDLxyUlQziPZQ9XfXSL4X1": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "I Sax ft. Brooks Hatlen"
+    },
+    "1eunLctHAIsY6qd7cZL1xAFb9omtHE8Zn": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "The World is in Crisis (Newen Dubz)"
+    },
+    "1EOdUGCTIqXyRpKBOchUSyUfh4GXeiho1": {
+      "count": 1,
+      "last": "2026-12-07T01:05:16+00:00",
+      "label": "Far Away"
     }
   },
   "history": [
@@ -55,10 +136,35 @@
         "hosted": "autotube/2026-12-06-short-2",
         "instagram": "omitido (YouTube en privado o instagram.enabled: false)"
       }
+    },
+    {
+      "at": "2026-12-07T01:05:16+00:00",
+      "mode": "compilation",
+      "title": "25 Min of Heavy Roots Dub | Soundsystem Mix | Wami Records",
+      "seconds": 1712,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_5.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_6.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_7.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b16063fa1bb4132f8db6204",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=2IRWjEp2q94"
+      }
     }
   ],
   "counters": {
-    "short": 2
+    "short": 2,
+    "compilation": 1
   },
   "hosted": [
     {
