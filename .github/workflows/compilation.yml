@@ -1,10 +1,10 @@
 name: compilation
 
 on:
-  # Apagado a propósito: Buffer no publica videos largos. Cuando haya un publicador para largos
-  # (publish.long_publisher: zernio en config.yaml), descomentá estas dos líneas:
-  # schedule:
-  #   - cron: "0 15 * * 2,5"        # martes y viernes, 12:00 hora Argentina (15:00 UTC)
+  # Un compilado por día, 18:00 hora Argentina. Solo publica si publish.long_publisher no es "none"
+  # (Buffer no sube videos largos de YouTube; hace falta Zernio).
+  schedule:
+    - cron: "0 21 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

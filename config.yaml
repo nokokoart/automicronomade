@@ -20,6 +20,8 @@ label:
   name: "Wami Records"
   artist: "Micronomade Dub"
   bandcamp_url: "https://wami.bandcamp.com"
+  instagram_url: "https://instagram.com/wamirecords"
+  web_url: "https://wamirecords.com"
   utm_source: "youtube"
   # Busca solo el link exacto de cada release en la tienda (lee wami.bandcamp.com/music en cada corrida).
   # Lo que pongas a mano en releases.yaml (bandcamp_url) tiene prioridad.

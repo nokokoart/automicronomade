@@ -49,19 +49,39 @@ def compilation_meta(kind: str, tracks_with_start: list[tuple[float, Track]], re
                    label=label, minutes=minutes)
 
     lab = cfg["label"]
-    tag_es = lab.get("tagline_es") or f"{label} — sello independiente de dub y soundsystem."
-    tag_en = lab.get("tagline_en") or f"{label} — independent dub & soundsystem label."
-    lines = [f"🎧 Comprá la música / Get the music on Bandcamp → {link}", "", tag_es, tag_en, ""]
+    ig, web = lab.get("instagram_url", "https://instagram.com/wamirecords"), lab.get("web_url", "https://wamirecords.com")
+    bc = lab["bandcamp_url"].rstrip("/")
+    lines = [
+        f"🎧 EN · Support the artists, get the music on Bandcamp → {link}",
+        f"🎧 ES · Apoyá a los artistas y comprá la música en Bandcamp → {link}",
+        f"🎧 FR · Soutenez les artistes et achetez la musique sur Bandcamp → {link}",
+        "",
+        f"📀 Bandcamp: {bc}",
+        f"📸 Instagram: {ig}",
+        f"🌐 {web}",
+        "",
+        "🔔 EN · Subscribe, share this mix with a friend who loves dub, and follow us. Want to collaborate, "
+        "send a demo or play with us? Message us on Instagram or the website.",
+        "🔔 ES · Suscribite, compartí este mix con alguien que ama el dub y seguinos. ¿Querés colaborar, "
+        "mandarnos un demo o tocar con nosotros? Escribinos por Instagram o la web.",
+        "🔔 FR · Abonnez-vous, partagez ce mix avec un ami qui aime le dub et suivez-nous. Envie de collaborer, "
+        "d'envoyer une démo ou de jouer avec nous ? Écrivez-nous sur Instagram ou sur le site.",
+        "",
+        "Wami Records — independent dub & soundsystem label from Santa Fe, Argentina.",
+        "Wami Records — sello independiente de dub y soundsystem desde Santa Fe, Argentina.",
+        "Wami Records — label indépendant de dub et soundsystem de Santa Fe, Argentine.",
+        "",
+    ]
     if kind == "album":
         lines += [f"{main.title} — {main.artists}", ""]
-    lines.append("Tracklist:")
+    lines.append("⏱ Tracklist / Lista de temas / Liste des morceaux:")
     for start, tr in tracks_with_start:
         rel = tr.release_title if kind == "mix" else ""
         lines.append(f"{hms(start)} {tr.title}" + (f" — {rel}" if rel else ""))
     if kind == "mix":
         names = ", ".join(dict.fromkeys(r.title for r in releases))
-        lines += ["", f"Releases en este mix / releases in this mix: {names}"]
-    lines += ["", f"Música del catálogo de {label} / Music from the {label} catalogue.", "",
+        lines += ["", f"💿 Releases / Lanzamientos / Sorties: {names}"]
+    lines += ["", f"© {label} — Music from the {label} catalogue / Música del catálogo / Musique du catalogue.", "",
               " ".join(cfg["meta"]["hashtags"])]
     desc = "\n".join(lines)
     return {
