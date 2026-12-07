@@ -2,7 +2,11 @@ name: short
 
 on:
   schedule:
-    - cron: "30 12 * * *"           # todos los días, 09:30 hora Argentina
+    # Todos los días ~09:20 hora Argentina. Los otros dos son respaldo: GitHub a veces se saltea un disparo.
+    # Si ya salió uno hoy, los respaldos no hacen nada (ver run.py).
+    - cron: "17 12 * * *"
+    - cron: "47 13 * * *"
+    - cron: "47 15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

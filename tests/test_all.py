@@ -13,6 +13,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -601,3 +602,12 @@ class SoundsystemTemplate(unittest.TestCase):
                            "Wallar & Scratch B", "Full track on Bandcamp · wami.bandcamp.com", Path(d) / "o.png")
             self.assertEqual(base.size, (1274, 2265))
             self.assertEqual(Image.open(Path(d) / "o.png").size, (1080, 1920))
+
+
+class ScheduleGuard(unittest.TestCase):
+    def test_backup_trigger_skips_if_already_published_today(self):
+        from datetime import datetime, timezone
+        hist = [{"mode": "short", "dry_run": False, "title": "x", "at": datetime.now(timezone.utc).isoformat()}]
+        with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}), \
+                mock.patch("autotube.run.cfg_state_history", return_value=hist):
+            self.assertEqual(run_main(["short"]), 0)               # sale antes de tocar Drive

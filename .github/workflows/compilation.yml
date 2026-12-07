@@ -4,7 +4,9 @@ on:
   # Un compilado por día, 18:00 hora Argentina. Solo publica si publish.long_publisher no es "none"
   # (Buffer no sube videos largos de YouTube; hace falta Zernio).
   schedule:
-    - cron: "0 21 * * *"
+    - cron: "7 21 * * *"            # ~18:10 hora Argentina; los otros dos son respaldo
+    - cron: "37 22 * * *"
+    - cron: "37 0 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

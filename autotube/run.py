@@ -41,6 +41,14 @@ def run_ffmpeg_preview(src: Path, dst: Path, seconds: int = 90) -> None:
     _run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-t", str(seconds), "-c", "copy", str(dst)])
 
 
+def cfg_state_history(args) -> list:
+    try:
+        import json
+        return json.loads(Path("state/state.json").read_text(encoding="utf-8")).get("history", [])
+    except Exception:
+        return []
+
+
 def sc_style_wami(cfg: dict) -> bool:
     return cfg.get("compilation", {}).get("style") == "wami"
 
@@ -308,6 +316,21 @@ def main(argv=None) -> int:
             log(ln)
         summary(lines)
         return 0
+
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not args.dry_run and args.mode in ("short", "compilation"):
+        # Hay varios horarios de respaldo por día (GitHub a veces se saltea uno): si ya salió hoy, no repetir.
+        from datetime import datetime, timedelta, timezone
+        art = timezone(timedelta(hours=-3))
+        today = datetime.now(art).date()
+        for h in cfg_state_history(args):
+            if h.get("mode") == args.mode and not h.get("dry_run"):
+                try:
+                    if datetime.fromisoformat(h["at"]).astimezone(art).date() == today:
+                        log(f"ℹ Ya se publicó un {args.mode} hoy ({h.get('title','')[:50]}); este disparo de respaldo no hace nada.")
+                        summary([f"### {args.mode} — ya publicado hoy", "Disparo de respaldo omitido."])
+                        return 0
+                except Exception:
+                    pass
 
     if args.mode == "compilation" and not args.dry_run and cfg["publish"].get("long_publisher") == "none":
         msg = ("publish.long_publisher es 'none': Buffer no publica videos largos de YouTube, así que no armo "
