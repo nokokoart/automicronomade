@@ -52,13 +52,13 @@ def compilation_meta(kind: str, tracks_with_start: list[tuple[float, Track]], re
     ig, web = lab.get("instagram_url", "https://instagram.com/wamirecords"), lab.get("web_url", "https://wamirecords.com")
     bc = lab["bandcamp_url"].rstrip("/")
     lines = [
-        f"🎧 EN · Support the artists, get the music on Bandcamp → {link}",
-        f"🎧 ES · Apoyá a los artistas y comprá la música en Bandcamp → {link}",
-        f"🎧 FR · Soutenez les artistes et achetez la musique sur Bandcamp → {link}",
-        "",
-        f"📀 Bandcamp: {bc}",
-        f"📸 Instagram: {ig}",
+        f"🎧 Bandcamp → {bc}",
+        f"📸 Instagram → {ig}",
         f"🌐 {web}",
+        "",
+        "🎧 EN · Support the artists: buy the music on Bandcamp (link above).",
+        "🎧 ES · Apoyá a los artistas: comprá la música en Bandcamp (link arriba).",
+        "🎧 FR · Soutenez les artistes : achetez la musique sur Bandcamp (lien ci-dessus).",
         "",
         "🔔 EN · Subscribe, share this mix with a friend who loves dub, and follow us. Want to collaborate, "
         "send a demo or play with us? Message us on Instagram or the website.",
