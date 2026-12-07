@@ -57,7 +57,7 @@ audio:
 
 compilation:
   kinds_weights: { album: 1, mix: 1 }   # album = un release completo; mix = temas de varios releases
-  mix_minutes: [55, 85]
+  mix_minutes: [20, 30]
   min_mix_minutes: 20          # si el catálogo no da para esto, el mix falla en vez de publicar algo corto
   min_album_minutes: 12
   fps: 24
