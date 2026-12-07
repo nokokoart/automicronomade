@@ -317,6 +317,12 @@ def main(argv=None) -> int:
         summary(["### compilation — omitido", msg])
         return 0
 
+    if (args.mode == "compilation" and not args.dry_run and cfg["publish"].get("long_publisher") == "zernio"
+            and not os.environ.get("ZERNIO_API_KEY")):
+        log("✖ Falta el secret ZERNIO_API_KEY en GitHub (Settings → Secrets → Actions). No armo el compilado.")
+        summary(["### compilation — frenado", "Falta el secret `ZERNIO_API_KEY`."])
+        return 2
+
     source = make_source(cfg, overrides, args.local_root or None)
     releases = source.list_releases()
     if not releases:

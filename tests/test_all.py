@@ -562,9 +562,14 @@ def meta_now() -> str:
 
 
 class LongVideosDisabled(unittest.TestCase):
-    def test_compilation_is_skipped_without_touching_drive(self):
-        self.assertEqual(CFG["publish"]["long_publisher"], "none")
-        self.assertEqual(run_main(["compilation"]), 0)             # sale antes de listar música
+    def test_compilation_stops_early_without_zernio_key(self):
+        self.assertEqual(CFG["publish"]["long_publisher"], "zernio")
+        old = os.environ.pop("ZERNIO_API_KEY", None)
+        try:
+            self.assertEqual(run_main(["compilation"]), 2)         # frena antes de listar música
+        finally:
+            if old is not None:
+                os.environ["ZERNIO_API_KEY"] = old
 
 
 if __name__ == "__main__":

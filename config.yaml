@@ -43,7 +43,7 @@ selection:
 # los ids pueden quedar vacíos y se detectan solos.
 channels:
   - name: main
-    zernio_account_id: ""
+    zernio_account_id: "6b1604760ea32c0cef881cb8"   # YouTube @wamirecords en Zernio
     # En Buffer hay 2 YouTube (Micronomade Dub y WAMI Records): se elige por nombre, tal cual aparece en Buffer.
     buffer_channel_name: "WAMI Records"
     buffer_channel_id: ""             # opcional: pisa al nombre
@@ -125,7 +125,7 @@ publish:
   shorts_publisher: buffer     # buffer | zernio
   # none = no se publican compilados largos (el workflow `compilation` queda solo para pruebas en seco).
   # zernio = se publican por Zernio (hace falta ZERNIO_API_KEY y el canal verificado por teléfono).
-  long_publisher: none         # none | zernio
+  long_publisher: zernio       # none | zernio
 
 meta:
   # steppa / uk stepper: son los tags por los que hoy llegan compradores en Bandcamp Discover.
