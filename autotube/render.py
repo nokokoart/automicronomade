@@ -5,6 +5,8 @@ import random
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from PIL import Image
+
 from . import audio, visuals
 from .audio import run
 from .sources import Release, Source, Track
@@ -194,10 +196,11 @@ def render_short(track: Track, release: Release, cfg: dict, source: Source, work
 
 
 def _render_wami_compilation(tracks, releases, cfg, source, work, rng, wavs, chapters, total) -> Rendered:
-    """Compilado 16:9 de Wami: cada tema tiene su fondo (trama de su portada) que late con su bajo y
-    su tarjeta (título, artistas, portada, botón). Al cambiar de tema cambia todo."""
+    """Compilado 16:9 de Wami, estático y rápido: una imagen fija por tema (trama de su portada + tarjeta con
+    título, artistas, portada y botón). ffmpeg solo la repite a pocos cuadros por segundo: segundos de render."""
     cc = cfg["compilation"]
-    size, fps = tuple(cc["size"]), int(cc["fps"])
+    size = tuple(cc["size"])
+    fps = int(cc.get("static_fps", 2))
     cta = "Full track on Bandcamp · wami.bandcamp.com"
     covers, bank = collect_visuals(releases, source, work, "landscape")
     cover_of = {rid: item[1] for rid, item in covers.items() if item[2] == "cover"}
@@ -205,26 +208,29 @@ def _render_wami_compilation(tracks, releases, cfg, source, work, rng, wavs, cha
     if fallback is None:
         raise RuntimeError("No hay portadas para el compilado.")
     rel_by_id = {r.id: r for r in releases}
-    clips = []
     n = len(tracks)
-    for i, (tr, wav) in enumerate(zip(tracks, wavs)):
+    bounds = [(chapters[i][0], chapters[i + 1][0] if i + 1 < n else total) for i in range(n)]
+    lines = []
+    for i, tr in enumerate(tracks):
         rel = rel_by_id.get(tr.release_id)
-        cov = cover_of.get(tr.release_id, fallback)
+        cov = Path(cover_of.get(tr.release_id, fallback))
         ov = work / f"comp-ov-{i:03d}.png"
         visuals.comp_overlay(size, tr.title, (rel.artists if rel else "") or cfg["label"]["artist"],
-                             f"{i + 1:02d} / {n:02d}", cta, Path(cov) if cov else None, ov)
-        env = audio.bass_envelope(wav, fps, float(cfg["short"]["bass_cutoff_hz"]))
-        clip = work / f"comp-{i:03d}.mp4"
-        visuals.comp_track_clip(Path(cov), wav, clip, ov, size, fps, env,
-                                float(cc.get("bass_zoom", 0.035)))
-        clips.append(clip)
-        print(f"  tema {i + 1}/{n}: {tr.title}", flush=True)
-    lst = work / "wami_clips.txt"
-    lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips), encoding="utf-8")
+                             f"{i + 1:02d} / {n:02d}", cta, cov, ov)
+        base = visuals.wami_base(cov, size, size, dim=0.45, blur=10, texture="halftone").resize(size).convert("RGBA")
+        base.alpha_composite(Image.open(ov))
+        frame = work / f"comp-{i:03d}.png"
+        base.convert("RGB").save(frame)
+        a, b = bounds[i]
+        lines += [f"file '{frame.resolve()}'", f"duration {b - a:.3f}"]
+    lines.append(lines[-2])                                   # el último cuadro se repite (requisito de concat)
+    (work / "wami_frames.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     out = work / "compilation.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
-         "-c", "copy", "-movflags", "+faststart", str(out)])
-    first = fallback
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "wami_frames.txt"),
+         "-f", "concat", "-safe", "0", "-i", str(work / "audio.txt"),
+         "-map", "0:v", "-map", "1:a", "-vf", f"fps={fps},format=yuv420p",
+         "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "24",
+         "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out)])
     return Rendered(video=out, thumbnail=None, seconds=audio.probe_seconds(out), chapters=chapters,
                     visuals_used=[str(cover_of.get(t.release_id, fallback)) for t in tracks],
-                    thumb_src=(Path(first), "cover"))
+                    thumb_src=(Path(fallback), "cover"))
