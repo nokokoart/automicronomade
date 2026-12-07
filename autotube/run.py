@@ -55,7 +55,7 @@ def run_transition_preview(src: Path, dst: Path, chapters: list[float], secs: in
         for i, t0 in enumerate(starts):
             part = Path(d) / f"p{i:02d}.mp4"
             _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", str(src), "-t", str(secs),
-                  "-c", "copy", "-avoid_negative_ts", "make_zero", str(part)])
+                  "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-c:a", "aac", str(part)])
             parts.append(part)
         lst = Path(d) / "list.txt"
         lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
