@@ -166,6 +166,11 @@
       "count": 1,
       "last": "2026-12-08T07:08:17+00:00",
       "label": "Dub 2 Up Di Sound"
+    },
+    "1zoQE4wv__ceb03LMqhFNIlUR1MRjMJVE": {
+      "count": 1,
+      "last": "2026-12-08T23:39:29+00:00",
+      "label": "Prakaash Dub (Wallar Cut)"
     }
   },
   "history": [
@@ -259,10 +264,32 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=pEfBD91I1bo"
       }
+    },
+    {
+      "at": "2026-12-08T23:39:29+00:00",
+      "mode": "short",
+      "title": "Prakaash Dub (Wallar Cut) — Wallar & Scratch B #dub #steppa",
+      "seconds": 23,
+      "visuals": [
+        "cover:Prakaash"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b189530b49ffbcc705a16fd",
+        "due": "2026-12-09T02:39:27.000Z",
+        "hosted": "autotube/2026-12-08-short-3",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b1895314572a48a4519e6a2",
+          "due": "2026-12-09T02:39:28.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 2,
+    "short": 3,
     "compilation": 2
   },
   "hosted": [
@@ -273,6 +300,10 @@
     {
       "id": "autotube/2026-12-06-short-2",
       "at": "2026-12-06T23:20:47+00:00"
+    },
+    {
+      "id": "autotube/2026-12-08-short-3",
+      "at": "2026-12-08T23:39:27+00:00"
     }
   ]
 }
