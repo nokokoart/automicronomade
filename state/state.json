@@ -36,9 +36,44 @@
       "label": "The World is Dubbing (Remixes & Dubs)"
     },
     "1qBP9Ps3-sMscYPmpWkXtOd3BhKh6R2fw": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-08T07:08:17+00:00",
       "label": "Universe"
+    },
+    "1xWmnxXBp7FG6Z9eGog1uu94fH72wsM_O": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Magia"
+    },
+    "1f4kcGAaCKlBOrL2qVlt2nGfSFgRFRU8D": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Mr. Fox Remixes (Various Artists)"
+    },
+    "1NSnRATEHDCJJmqmzGN8w4RSxA7eAUphs": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "O_._R_._C. Siniestro (Full Album)"
+    },
+    "1v0LQen5Yt3RvD9GpiGl-b2xWfhFBDfhJ": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Hecho en Mexico"
+    },
+    "1jO3QCp2K_WvXxtxK3FVNhLCwQToAqbIa": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Micronomade meets Benjaminz"
+    },
+    "1NkMkSH0BJNskevKCVISGFMQPmqqVTqWC": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Natural Whispers (EP) Afrikan Dub & Wallar Beats"
+    },
+    "1enQopWgYxLKzwzH7Xmg2zYlPIjUQ_zur": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Tune Up Di Sound"
     }
   },
   "tracks": {
@@ -91,6 +126,46 @@
       "count": 1,
       "last": "2026-12-07T01:05:16+00:00",
       "label": "Far Away"
+    },
+    "1HlelHa4hTvEIOUw_CMwiX4HbDPB5HvOV": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Magia"
+    },
+    "1sNx-LsLIrq7ZbQ0mBE2E56RV4UKemc1T": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Mr. Ites Remix (Cut 2)"
+    },
+    "1uYokCCq0N7k_SXWAYwsaklfzlJUfFCUi": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Juvenile Steppa (Azekura Version) Roots Masashi ft. Mori3000"
+    },
+    "1UG-JtwOR__xBrcm61xPS9UMcyQpaRw1y": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Call Mi Friend (Micronomade vocals)"
+    },
+    "1vcmgxU-jNMCyWZtifuvoqNW91LfqvSW-": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Avernim"
+    },
+    "1jg1no9AcnOGsWWyu7XDeZYb8ed1mTGD_": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Wheel And Come Again"
+    },
+    "1SetMQEK1gNsG_dA7DMBq-LT1Kv0wuYer": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Morning Glory I"
+    },
+    "1pGKW0k5sw3GlUxRlpP5Pj1IgtZBEqSfa": {
+      "count": 1,
+      "last": "2026-12-08T07:08:17+00:00",
+      "label": "Dub 2 Up Di Sound"
     }
   },
   "history": [
@@ -160,11 +235,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=2IRWjEp2q94"
       }
+    },
+    {
+      "at": "2026-12-08T07:08:17+00:00",
+      "mode": "compilation",
+      "title": "Dub Session for Deep Focus & Bass | Micronomade Dub | Wami Records",
+      "seconds": 1830,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_5.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_6.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_7.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b17acd416d079391fb517ad",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=pEfBD91I1bo"
+      }
     }
   ],
   "counters": {
     "short": 2,
-    "compilation": 1
+    "compilation": 2
   },
   "hosted": [
     {
