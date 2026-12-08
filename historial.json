@@ -1,0 +1,32 @@
+[
+  {
+    "fecha": "2026-12-08",
+    "episodio": 1,
+    "titulo_episodio": "Ola de calor",
+    "idea": "Un yeti peludísimo sufriendo una ola de calor: pelopincho con hielo, ventilador y palito helado derritiéndose",
+    "formato": "Póster de campaña de verano",
+    "titular_imagen": "OLA DE CALOR",
+    "confesionario": "Yo vengo de la montaña. Nadie me avisó de la humedad.",
+    "imagen": "posts/2026-12-08.jpg"
+  },
+  {
+    "fecha": "2026-12-09",
+    "episodio": 2,
+    "titulo_episodio": "Día de pelu",
+    "idea": "Un yeti que es todo pelo va a la peluquería: ruleros por todo el cuerpo y brushing",
+    "formato": "Editorial de moda años 2000 con flash",
+    "titular_imagen": "",
+    "confesionario": "No es vanidad. Es mantenimiento.",
+    "imagen": "posts/2026-12-09.jpg"
+  },
+  {
+    "fecha": "2026-12-10",
+    "episodio": 3,
+    "titulo_episodio": "Mañana empiezo",
+    "idea": "La dieta siempre empieza mañana: jogging nuevo, cinta apagada y un plato de medialunas",
+    "formato": "Foto de catálogo fitness de los 90",
+    "titular_imagen": "MAÑANA EMPIEZO",
+    "confesionario": "El lunes arranco en serio. Este sí.",
+    "imagen": "posts/2026-12-10.jpg"
+  }
+]
