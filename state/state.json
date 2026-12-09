@@ -74,6 +74,11 @@
       "count": 1,
       "last": "2026-12-08T07:08:17+00:00",
       "label": "Tune Up Di Sound"
+    },
+    "1bpruV8tsi8S7oMPBdJyJckDUPdZpmOG1": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules"
     }
   },
   "tracks": {
@@ -171,6 +176,31 @@
       "count": 1,
       "last": "2026-12-08T23:39:29+00:00",
       "label": "Prakaash Dub (Wallar Cut)"
+    },
+    "1JqsariABZruFKRsBhdtR2POWSy5N7taY": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules (RED-I Remix)"
+    },
+    "1Oen8M0YuwbjaH5pxsYterB1XjmB44IXS": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules (Lee Fry Music Remix)"
+    },
+    "1cLfImUyvPPP0NRAajEjV_C5udu-phWPq": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules (Mr. ites Remix)"
+    },
+    "1WLQITkfUVdDyZ6RVC0sCuqbWiaVRxx51": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules (Dub) (RED-I Remix)"
+    },
+    "1eUxrkdrlhpDyQHEPYQsD4FtxNgV2p21S": {
+      "count": 1,
+      "last": "2026-12-09T05:41:49+00:00",
+      "label": "Jah Rules (Raw) (Mr. ites Remix)"
     }
   },
   "history": [
@@ -286,11 +316,28 @@
           "due": "2026-12-09T02:39:28.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-09T05:41:49+00:00",
+      "mode": "compilation",
+      "title": "Jah Rules — Full Album | Remix EP & Rastaveli Mc x Aryeh Yah x Afrikan Dub | Wami Records",
+      "seconds": 1256,
+      "visuals": [
+        "cover:Jah Rules"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b18e9fd6c15db66beefa844",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=M_rc3ivxI6c"
+      }
     }
   ],
   "counters": {
     "short": 3,
-    "compilation": 2
+    "compilation": 3
   },
   "hosted": [
     {
