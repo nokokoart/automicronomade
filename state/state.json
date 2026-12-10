@@ -201,6 +201,11 @@
       "count": 1,
       "last": "2026-12-09T05:41:49+00:00",
       "label": "Jah Rules (Raw) (Mr. ites Remix)"
+    },
+    "1gvrC86D6tZNd7kFyclMCznlYBEgJaLKd": {
+      "count": 1,
+      "last": "2026-12-10T03:20:51+00:00",
+      "label": "Prakaash Dub (Scratch B Cut)"
     }
   },
   "history": [
@@ -333,24 +338,42 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=M_rc3ivxI6c"
       }
+    },
+    {
+      "at": "2026-12-10T03:20:51+00:00",
+      "mode": "short",
+      "title": "Prakaash Dub (Scratch B Cut) | Wallar & Scratch B · steppa for the low end #shorts",
+      "seconds": 24,
+      "visuals": [
+        "cover:Prakaash"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1a1a9240c646cba98a03ad",
+        "due": "2026-12-10T06:20:50.000Z",
+        "hosted": "autotube/2026-12-10-short-4",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b1a1a93bb66ce25c468c14d",
+          "due": "2026-12-10T06:20:50.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 3,
+    "short": 4,
     "compilation": 3
   },
   "hosted": [
     {
-      "id": "autotube/2026-12-06-short-1",
-      "at": "2026-12-06T20:23:03+00:00"
-    },
-    {
-      "id": "autotube/2026-12-06-short-2",
-      "at": "2026-12-06T23:20:47+00:00"
-    },
-    {
       "id": "autotube/2026-12-08-short-3",
       "at": "2026-12-08T23:39:27+00:00"
+    },
+    {
+      "id": "autotube/2026-12-10-short-4",
+      "at": "2026-12-10T03:20:50+00:00"
     }
   ]
 }
