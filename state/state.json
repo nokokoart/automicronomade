@@ -109,6 +109,11 @@
       "count": 1,
       "last": "2026-12-10T09:32:44+00:00",
       "label": "10 Pounds of Collie RMX & DUB"
+    },
+    "1R_8mULtiPmlldVmdaI-avAM1pe5EGxqC": {
+      "count": 1,
+      "last": "2026-12-11T10:55:45+00:00",
+      "label": "Afrikan Dub feat. Maria Powah"
     }
   },
   "tracks": {
@@ -281,6 +286,21 @@
       "count": 1,
       "last": "2026-12-11T06:00:17+00:00",
       "label": "Africa - Wallar"
+    },
+    "1Skhm1vRVKL9dxCCz6bEer5HVny4VpPGl": {
+      "count": 1,
+      "last": "2026-12-11T10:55:45+00:00",
+      "label": "Sube la Montaña"
+    },
+    "15DD4chXBxm8l7KNARlmTgkvx-e2qwOqI": {
+      "count": 1,
+      "last": "2026-12-11T10:55:45+00:00",
+      "label": "Sube la Montaña Dub"
+    },
+    "1-vZQKRBeQ4wLB24HQQ5CkKLD0bg9Rq5Y": {
+      "count": 1,
+      "last": "2026-12-11T10:55:45+00:00",
+      "label": "Sube la Montaña Remix"
     }
   },
   "history": [
@@ -481,11 +501,28 @@
           "due": "2026-12-11T09:00:16.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-11T10:55:45+00:00",
+      "mode": "compilation",
+      "title": "Afrikan Dub feat. Maria Powah — Full Album | SUBE LA MONTAÑA | Wami Records",
+      "seconds": 766,
+      "visuals": [
+        "cover:Afrikan Dub feat. Maria Powah"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1bd69967ea995e920d8dda",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=wwfNphmjPoU"
+      }
     }
   ],
   "counters": {
     "short": 5,
-    "compilation": 4
+    "compilation": 5
   },
   "hosted": [
     {
