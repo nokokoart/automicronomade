@@ -276,6 +276,11 @@
       "count": 1,
       "last": "2026-12-10T09:32:44+00:00",
       "label": "10 Pounds of Collie (RMX)"
+    },
+    "1xP3eful9jwOnayW8eNp9zoCP6xsiJoqw": {
+      "count": 1,
+      "last": "2026-12-11T06:00:17+00:00",
+      "label": "Africa - Wallar"
     }
   },
   "history": [
@@ -454,10 +459,32 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=DiG2eP4OVP4"
       }
+    },
+    {
+      "at": "2026-12-11T06:00:17+00:00",
+      "mode": "short",
+      "title": "Africa - Wallar — Wallar & Scratch B #dub #steppa",
+      "seconds": 26,
+      "visuals": [
+        "cover:Africa"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1b916f623bb285404d1a9b",
+        "due": "2026-12-11T09:00:13.000Z",
+        "hosted": "autotube/2026-12-11-short-5",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b1b9171f8a960ad80ee5bcb",
+          "due": "2026-12-11T09:00:16.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 4,
+    "short": 5,
     "compilation": 4
   },
   "hosted": [
@@ -468,6 +495,10 @@
     {
       "id": "autotube/2026-12-10-short-4",
       "at": "2026-12-10T03:20:50+00:00"
+    },
+    {
+      "id": "autotube/2026-12-11-short-5",
+      "at": "2026-12-11T06:00:13+00:00"
     }
   ]
 }
