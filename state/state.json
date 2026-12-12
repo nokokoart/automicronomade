@@ -301,6 +301,11 @@
       "count": 1,
       "last": "2026-12-11T10:55:45+00:00",
       "label": "Sube la Montaña Remix"
+    },
+    "1mMuXFaK6ow_kNKZDc-fGqVqDYZgGwv1a": {
+      "count": 1,
+      "last": "2026-12-12T05:58:54+00:00",
+      "label": "Africa Dub - Scratch B Cut"
     }
   },
   "history": [
@@ -518,17 +523,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=wwfNphmjPoU"
       }
+    },
+    {
+      "at": "2026-12-12T05:58:54+00:00",
+      "mode": "short",
+      "title": "Africa Dub - Scratch B Cut | Wallar & Scratch B · steppa for the low end #shorts",
+      "seconds": 26,
+      "visuals": [
+        "cover:Africa"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1ce29deb81417f37f02dc5",
+        "due": "2026-12-12T08:58:53.000Z",
+        "hosted": "autotube/2026-12-12-short-6",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b1ce29ee4127730e1436fa9",
+          "due": "2026-12-12T08:58:53.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 5,
+    "short": 6,
     "compilation": 5
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-08-short-3",
-      "at": "2026-12-08T23:39:27+00:00"
-    },
     {
       "id": "autotube/2026-12-10-short-4",
       "at": "2026-12-10T03:20:50+00:00"
@@ -536,6 +559,10 @@
     {
       "id": "autotube/2026-12-11-short-5",
       "at": "2026-12-11T06:00:13+00:00"
+    },
+    {
+      "id": "autotube/2026-12-12-short-6",
+      "at": "2026-12-12T05:58:53+00:00"
     }
   ]
 }
