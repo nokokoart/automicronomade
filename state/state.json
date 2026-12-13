@@ -56,8 +56,8 @@
       "label": "O_._R_._C. Siniestro (Full Album)"
     },
     "1v0LQen5Yt3RvD9GpiGl-b2xWfhFBDfhJ": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-13T09:07:39+00:00",
       "label": "Hecho en Mexico"
     },
     "1jO3QCp2K_WvXxtxK3FVNhLCwQToAqbIa": {
@@ -116,8 +116,8 @@
       "label": "Afrikan Dub feat. Maria Powah"
     },
     "1QN4-ekmPQJP5vULDwm268tvazyYXAhof": {
-      "count": 1,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 2,
+      "last": "2026-12-13T09:07:39+00:00",
       "label": "Wallar"
     },
     "1TV1iFOUIkLiE7ktoqTo9g31Njv8VKtyl": {
@@ -131,14 +131,29 @@
       "label": "Tempos Difíceis + Dub"
     },
     "1SG1FE-bJdgaGy5ByOo6pt59HGv0hLSzd": {
-      "count": 1,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 2,
+      "last": "2026-12-13T09:07:39+00:00",
       "label": "Faça Você Mesmo"
     },
     "1hRVcMG2-QGIB6QD8mtuOHWhP_hWdsJOa": {
       "count": 1,
       "last": "2026-12-12T11:04:00+00:00",
       "label": "More Steppers (The Remixes) Micronomade ft. Benjaminz"
+    },
+    "14wGWsYTg5mZg3BwCH4ENYfHwT2FKq3Eq": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Llegué"
+    },
+    "1KLem9eMIEbBymUijyox_T8Ec9jQNqF1Y": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "B-Motionz"
+    },
+    "1bMZsl3jKQtyw34qkul-CWgDheYNT6EFv": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Provide Us"
     }
   },
   "tracks": {
@@ -376,6 +391,36 @@
       "count": 1,
       "last": "2026-12-13T04:41:04+00:00",
       "label": "Africa - Scratch B"
+    },
+    "19mOto0AosyjMG6xJBUFCC_C44rrhCrZw": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Jewels ft. Ryoko"
+    },
+    "1TpM-R34W5OkRc_32ICsW-vblVmcS7MMJ": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Street Tears"
+    },
+    "1DRPjoM4Go9VZU6DzBRaBF6NjHALVl4-j": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Best I Could ft. Keyz Empire"
+    },
+    "1PK-7w4buftJ1_PAm4kxWH8BFtxu-unUO": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Provide Us - AntZoni Rubio, Newen Dubz"
+    },
+    "11Q2oR3rLWGeN2Eoi52zbcM3s3AegTlAm": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Inna Rub a dub Style ft. Ras Makka"
+    },
+    "1QN1hI09c9_cBKQFaDN1prwqzP1SF2vmt": {
+      "count": 1,
+      "last": "2026-12-13T09:07:39+00:00",
+      "label": "Mexico City (Benjaminz vocals)"
     }
   },
   "history": [
@@ -661,11 +706,33 @@
           "due": "2026-12-13T07:41:03.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-13T09:07:39+00:00",
+      "mode": "compilation",
+      "title": "Soundsystem Dub Mix — 20 Minutes of Low End | Wami Records",
+      "seconds": 1339,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_5.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1e605018104172f1d94007",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=Ysxz_vZ4pbE"
+      }
     }
   ],
   "counters": {
     "short": 7,
-    "compilation": 6
+    "compilation": 7
   },
   "hosted": [
     {
