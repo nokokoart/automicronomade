@@ -371,6 +371,11 @@
       "count": 1,
       "last": "2026-12-12T11:04:00+00:00",
       "label": "King Robot - Dub Version"
+    },
+    "1PFaiKRph8vgnNrmAIkWOpCh955BP7nO3": {
+      "count": 1,
+      "last": "2026-12-13T04:41:04+00:00",
+      "label": "Africa - Scratch B"
     }
   },
   "history": [
@@ -634,17 +639,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=Zi1tVAOhXrs"
       }
+    },
+    {
+      "at": "2026-12-13T04:41:04+00:00",
+      "mode": "short",
+      "title": "Africa - Scratch B — Wallar & Scratch B #dub #steppa",
+      "seconds": 26,
+      "visuals": [
+        "cover:Africa"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1e21df74fb13340930131b",
+        "due": "2026-12-13T07:41:02.000Z",
+        "hosted": "autotube/2026-12-13-short-7",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b1e21df2efac0defcf722ed",
+          "due": "2026-12-13T07:41:03.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 6,
+    "short": 7,
     "compilation": 6
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-10-short-4",
-      "at": "2026-12-10T03:20:50+00:00"
-    },
     {
       "id": "autotube/2026-12-11-short-5",
       "at": "2026-12-11T06:00:13+00:00"
@@ -652,6 +675,10 @@
     {
       "id": "autotube/2026-12-12-short-6",
       "at": "2026-12-12T05:58:53+00:00"
+    },
+    {
+      "id": "autotube/2026-12-13-short-7",
+      "at": "2026-12-13T04:41:02+00:00"
     }
   ]
 }
