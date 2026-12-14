@@ -154,17 +154,22 @@
       "count": 1,
       "last": "2026-12-13T09:07:39+00:00",
       "label": "Provide Us"
+    },
+    "12cePMHq07o1MIByB8Ms2q4ZKjm5o_qYx": {
+      "count": 1,
+      "last": "2026-12-14T09:32:29+00:00",
+      "label": "Prakaash"
     }
   },
   "tracks": {
     "1l8jMvZ89l3EOm4DjcDXlN1km3-oTcstL": {
-      "count": 1,
-      "last": "2026-12-06T20:23:05+00:00",
+      "count": 2,
+      "last": "2026-12-14T09:32:29+00:00",
       "label": "Prakaash (Wallar Mix)"
     },
     "1pZdUsAs20u8SRTVcQzpZZJmAH_q578CQ": {
-      "count": 1,
-      "last": "2026-12-06T23:20:47+00:00",
+      "count": 2,
+      "last": "2026-12-14T09:32:29+00:00",
       "label": "Prakaash (Scratch B Mix)"
     },
     "1Frx41TeTz7WMIsT1dVskt6Norzq6mG1-": {
@@ -248,8 +253,8 @@
       "label": "Dub 2 Up Di Sound"
     },
     "1zoQE4wv__ceb03LMqhFNIlUR1MRjMJVE": {
-      "count": 1,
-      "last": "2026-12-08T23:39:29+00:00",
+      "count": 2,
+      "last": "2026-12-14T09:32:29+00:00",
       "label": "Prakaash Dub (Wallar Cut)"
     },
     "1JqsariABZruFKRsBhdtR2POWSy5N7taY": {
@@ -278,8 +283,8 @@
       "label": "Jah Rules (Raw) (Mr. ites Remix)"
     },
     "1gvrC86D6tZNd7kFyclMCznlYBEgJaLKd": {
-      "count": 1,
-      "last": "2026-12-10T03:20:51+00:00",
+      "count": 2,
+      "last": "2026-12-14T09:32:29+00:00",
       "label": "Prakaash Dub (Scratch B Cut)"
     },
     "1vJUit1pEonmY0nmS-SRPG4oWCGRF90nx": {
@@ -755,11 +760,28 @@
           "due": "2026-12-14T06:53:31.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-14T09:32:29+00:00",
+      "mode": "compilation",
+      "title": "Prakaash · Full EP Stream | Roots Dub | Wami Records",
+      "seconds": 1076,
+      "visuals": [
+        "cover:Prakaash"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b1fb794acf0c1769b10514c",
+        "status": "publishing",
+        "url": null
+      }
     }
   ],
   "counters": {
     "short": 8,
-    "compilation": 7
+    "compilation": 8
   },
   "hosted": [
     {
