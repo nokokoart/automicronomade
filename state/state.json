@@ -431,6 +431,11 @@
       "count": 1,
       "last": "2026-12-14T03:53:32+00:00",
       "label": "Tune Up Di Sound"
+    },
+    "1KRaeyeDxnww67-TCZec05Y9nvsIapLK0": {
+      "count": 1,
+      "last": "2026-12-15T10:11:10+00:00",
+      "label": "Mental"
     }
   },
   "history": [
@@ -777,21 +782,35 @@
         "status": "publishing",
         "url": null
       }
+    },
+    {
+      "at": "2026-12-15T10:11:10+00:00",
+      "mode": "short",
+      "title": "Mental — Wallar Beats #dub #steppa",
+      "seconds": 31,
+      "visuals": [
+        "cover:Pressure"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b21123d634e104e2dc1c649",
+        "due": "2026-12-15T13:11:09.000Z",
+        "hosted": "autotube/2026-12-15-short-9",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b21123eec93cebd2f28d513",
+          "due": "2026-12-15T13:11:09.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 8,
+    "short": 9,
     "compilation": 8
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-11-short-5",
-      "at": "2026-12-11T06:00:13+00:00"
-    },
-    {
-      "id": "autotube/2026-12-12-short-6",
-      "at": "2026-12-12T05:58:53+00:00"
-    },
     {
       "id": "autotube/2026-12-13-short-7",
       "at": "2026-12-13T04:41:02+00:00"
@@ -799,6 +818,10 @@
     {
       "id": "autotube/2026-12-14-short-8",
       "at": "2026-12-14T03:53:31+00:00"
+    },
+    {
+      "id": "autotube/2026-12-15-short-9",
+      "at": "2026-12-15T10:11:09+00:00"
     }
   ]
 }
