@@ -159,6 +159,11 @@
       "count": 1,
       "last": "2026-12-14T09:32:29+00:00",
       "label": "Prakaash"
+    },
+    "1O3NHKoYuiTXUvkMCFqlbO36HwFpe9gKq": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "Pressure"
     }
   },
   "tracks": {
@@ -433,9 +438,34 @@
       "label": "Tune Up Di Sound"
     },
     "1KRaeyeDxnww67-TCZec05Y9nvsIapLK0": {
-      "count": 1,
-      "last": "2026-12-15T10:11:10+00:00",
+      "count": 2,
+      "last": "2026-12-15T15:27:02+00:00",
       "label": "Mental"
+    },
+    "182kvKGMLPT2WO2FbC9b8PAYPBvJ5H0c6": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "Heaven"
+    },
+    "1r85T6scK_-wafDlLVyccFZa8Mn81cwLs": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "Roughness"
+    },
+    "1KZHG19qKt48yvpVRGJXR9SMM0gxCk4_D": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "Move it"
+    },
+    "1nY9SACkNaeRl4lrQCXUECePYFwCCDTJG": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "Gwan"
+    },
+    "1J00Akr-ebkbmbFGS8FxU4eisJXlsvpkD": {
+      "count": 1,
+      "last": "2026-12-15T15:27:02+00:00",
+      "label": "No Work"
     }
   },
   "history": [
@@ -804,11 +834,28 @@
           "due": "2026-12-15T13:11:09.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-15T15:27:02+00:00",
+      "mode": "compilation",
+      "title": "Pressure — Full Album | Wallar Beats | Wami Records",
+      "seconds": 1299,
+      "visuals": [
+        "cover:Pressure"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b215c1ce4b5eab134aecb09",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=DlTVze-Av4U"
+      }
     }
   ],
   "counters": {
     "short": 9,
-    "compilation": 8
+    "compilation": 9
   },
   "hosted": [
     {
