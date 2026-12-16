@@ -466,6 +466,11 @@
       "count": 1,
       "last": "2026-12-15T15:27:02+00:00",
       "label": "No Work"
+    },
+    "11qUdAd4dYVHYSvoRc6PNApYgQMCCYni3": {
+      "count": 1,
+      "last": "2026-12-16T06:01:25+00:00",
+      "label": "Lunar Dub Serenade"
     }
   },
   "history": [
@@ -851,17 +856,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=DlTVze-Av4U"
       }
+    },
+    {
+      "at": "2026-12-16T06:01:25+00:00",
+      "mode": "short",
+      "title": "Lunar Dub Serenade | Wallar · steppa for the low end #shorts",
+      "seconds": 30,
+      "visuals": [
+        "cover:Kosmik"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2229341052e0dcc41e5097",
+        "due": "2026-12-16T09:01:24.000Z",
+        "hosted": "autotube/2026-12-16-short-10",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2229353bd148c2c9b0b1bc",
+          "due": "2026-12-16T09:01:24.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 9,
+    "short": 10,
     "compilation": 9
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-13-short-7",
-      "at": "2026-12-13T04:41:02+00:00"
-    },
     {
       "id": "autotube/2026-12-14-short-8",
       "at": "2026-12-14T03:53:31+00:00"
@@ -869,6 +892,10 @@
     {
       "id": "autotube/2026-12-15-short-9",
       "at": "2026-12-15T10:11:09+00:00"
+    },
+    {
+      "id": "autotube/2026-12-16-short-10",
+      "at": "2026-12-16T06:01:24+00:00"
     }
   ]
 }
