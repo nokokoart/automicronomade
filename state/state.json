@@ -179,6 +179,11 @@
       "count": 1,
       "last": "2026-12-16T09:32:31+00:00",
       "label": "Wallar"
+    },
+    "1xZhHB8k8-zsdw2Kpxt5YowW7m6uIeKy-": {
+      "count": 1,
+      "last": "2026-12-17T06:34:47+00:00",
+      "label": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter two)"
     }
   },
   "tracks": {
@@ -526,6 +531,26 @@
       "count": 1,
       "last": "2026-12-16T09:32:31+00:00",
       "label": "Afrikan Dub & High Paw - IF YOU BRING THE DUBPLATE (Special Dubplate) Dub Version (Wallar Beats)"
+    },
+    "1RzfId-Wr9jygHVd3_K6_0S6xX0LSuZk0": {
+      "count": 1,
+      "last": "2026-12-17T06:34:47+00:00",
+      "label": "Afrikan Dub feat. Panchacoco - MURDERER (Dub Version) Wallar Beats"
+    },
+    "1y8ukysXTxAYJULZ4dNJmo1o_-vNPDMwD": {
+      "count": 1,
+      "last": "2026-12-17T06:34:47+00:00",
+      "label": "Afrikan Dub feat. Sista Cheka - NO NOS PODRAN PARAR (Dub Version) Wallar Beats"
+    },
+    "1nZgifltvTfCroCNUHtj2zfm7EaXtfsKM": {
+      "count": 1,
+      "last": "2026-12-17T06:34:47+00:00",
+      "label": "RastaveliMC x Aryeh Yah x Afrikan Dub - JAH RULES (Dub Version) Wallar Beats"
+    },
+    "14q5o0hAtLa7TFu7MGcugb3TRE4Jr9mUj": {
+      "count": 1,
+      "last": "2026-12-17T06:34:47+00:00",
+      "label": "Afrikan Dub & Lasai - MORE MUZZIK DUBPLATE (Dub Version) Wallar Beats"
     }
   },
   "history": [
@@ -957,11 +982,28 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=xfK6h2Xv46w"
       }
+    },
+    {
+      "at": "2026-12-17T06:34:47+00:00",
+      "mode": "compilation",
+      "title": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter two) — Full Album | Micronomade Dub | Wami Records",
+      "seconds": 984,
+      "visuals": [
+        "cover:Afrikan Dub & Wallar Beats . RUN DI DUB (chapter two)"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2382694cd1bb0cc25875fb",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=YJOmaZHI08Y"
+      }
     }
   ],
   "counters": {
     "short": 10,
-    "compilation": 10
+    "compilation": 11
   },
   "hosted": [
     {
