@@ -551,6 +551,11 @@
       "count": 1,
       "last": "2026-12-17T06:34:47+00:00",
       "label": "Afrikan Dub & Lasai - MORE MUZZIK DUBPLATE (Dub Version) Wallar Beats"
+    },
+    "1HGXEUFVtpPPAtZNSrVNMIdXDnQQCVPfN": {
+      "count": 1,
+      "last": "2026-12-17T17:59:33+00:00",
+      "label": "The World is Midi (Dub Master Inna Midi Dub Yard)"
     }
   },
   "history": [
@@ -999,17 +1004,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=YJOmaZHI08Y"
       }
+    },
+    {
+      "at": "2026-12-17T17:59:33+00:00",
+      "mode": "short",
+      "title": "The World is Midi (Dub Master Inna Midi Dub Yard) — Micronomade ft. Antzoni Rubio #dub #steppa",
+      "seconds": 26,
+      "visuals": [
+        "cover:The World is Dubbing (Remixes & Dubs)"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b242305937afc8f808ebed7",
+        "due": "2026-12-17T20:59:32.000Z",
+        "hosted": "autotube/2026-12-17-short-11",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b242305937afc8f808ebed8",
+          "due": "2026-12-17T20:59:33.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 10,
+    "short": 11,
     "compilation": 11
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-14-short-8",
-      "at": "2026-12-14T03:53:31+00:00"
-    },
     {
       "id": "autotube/2026-12-15-short-9",
       "at": "2026-12-15T10:11:09+00:00"
@@ -1017,6 +1040,10 @@
     {
       "id": "autotube/2026-12-16-short-10",
       "at": "2026-12-16T06:01:24+00:00"
+    },
+    {
+      "id": "autotube/2026-12-17-short-11",
+      "at": "2026-12-17T17:59:32+00:00"
     }
   ]
 }
