@@ -36,8 +36,8 @@
       "label": "The World is Dubbing (Remixes & Dubs)"
     },
     "1qBP9Ps3-sMscYPmpWkXtOd3BhKh6R2fw": {
-      "count": 3,
-      "last": "2026-12-10T09:32:44+00:00",
+      "count": 4,
+      "last": "2026-12-18T05:53:42+00:00",
       "label": "Universe"
     },
     "1xWmnxXBp7FG6Z9eGog1uu94fH72wsM_O": {
@@ -91,8 +91,8 @@
       "label": "Micronomade meets EZB"
     },
     "1r-UmCas-qJ_rHKgED4Qjt2UlVbsL_RNY": {
-      "count": 1,
-      "last": "2026-12-10T09:32:44+00:00",
+      "count": 2,
+      "last": "2026-12-18T05:53:42+00:00",
       "label": "Kosmik"
     },
     "1tNqAXo1QzM1O1iu6TA3ZW0NcVI7KJRGz": {
@@ -136,8 +136,8 @@
       "label": "Faça Você Mesmo"
     },
     "1hRVcMG2-QGIB6QD8mtuOHWhP_hWdsJOa": {
-      "count": 1,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 2,
+      "last": "2026-12-18T05:53:42+00:00",
       "label": "More Steppers (The Remixes) Micronomade ft. Benjaminz"
     },
     "14wGWsYTg5mZg3BwCH4ENYfHwT2FKq3Eq": {
@@ -184,6 +184,16 @@
       "count": 1,
       "last": "2026-12-17T06:34:47+00:00",
       "label": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter two)"
+    },
+    "17Vo1_m6DWBUitfYKULNe-WXiDHD2QQJL": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "NO MORE HATE + DUB"
+    },
+    "12foe2RRaGc5071K-cPIKEfqE-RdFDqPp": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Sweet Versions . Micronomade & Jah Wala + friends"
     }
   },
   "tracks": {
@@ -556,6 +566,36 @@
       "count": 1,
       "last": "2026-12-17T17:59:33+00:00",
       "label": "The World is Midi (Dub Master Inna Midi Dub Yard)"
+    },
+    "1CvdX0j6IiQQnKtrAjNn9OJ8HjhFoJacw": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Less Hate, More Dub"
+    },
+    "16PHXQOj5CfU7OnhT4G8AdMG0JE5razcg": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Etherspace Skank"
+    },
+    "1rWIIVKiS8UHyojHBrj-KCAdSxANTxh_L": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Sweet (Abudub Remix)"
+    },
+    "1dKKxFOumjniVOalUY_inJQCSM-5tvu49": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Celestial Riddim"
+    },
+    "1LO6yqzTBSY8nUabyGkyMNcpmy4XoPeuo": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Karma"
+    },
+    "1x1YipJoiQRfPqSOg7UuXJK6J9ThfgPkK": {
+      "count": 1,
+      "last": "2026-12-18T05:53:42+00:00",
+      "label": "Falu Quilombo - Remix"
     }
   },
   "history": [
@@ -1026,11 +1066,33 @@
           "due": "2026-12-17T20:59:33.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-18T05:53:42+00:00",
+      "mode": "compilation",
+      "title": "Deep Dub for Late Nights | 25 Min Mix | Micronomade Dub",
+      "seconds": 1548,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b24ca5878eaa8c038c86b44",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=0pLPxbrw_vY"
+      }
     }
   ],
   "counters": {
     "short": 11,
-    "compilation": 11
+    "compilation": 12
   },
   "hosted": [
     {
