@@ -651,6 +651,11 @@
       "count": 1,
       "last": "2026-12-19T05:43:27+00:00",
       "label": "Palavra, Som e Poder ft. Luiz de Assis"
+    },
+    "12yBBQ1SICYNkWSuHPYM0ze7vnceLVwM1": {
+      "count": 1,
+      "last": "2026-12-19T17:12:34+00:00",
+      "label": "Bonfire"
     }
   },
   "history": [
@@ -1188,17 +1193,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=sEqbxZPwgzc"
       }
+    },
+    {
+      "at": "2026-12-19T17:12:34+00:00",
+      "mode": "short",
+      "title": "Bonfire — Spiritual Blaze #dub #steppa",
+      "seconds": 24,
+      "visuals": [
+        "cover:Micronomade"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b26bb01c7a6e541bdd88629",
+        "due": "2026-12-19T20:12:33.000Z",
+        "hosted": "autotube/2026-12-19-short-13",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b26bb027e60991f2d654fc9",
+          "due": "2026-12-19T20:12:33.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 12,
+    "short": 13,
     "compilation": 13
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-16-short-10",
-      "at": "2026-12-16T06:01:24+00:00"
-    },
     {
       "id": "autotube/2026-12-17-short-11",
       "at": "2026-12-17T17:59:32+00:00"
@@ -1206,6 +1229,10 @@
     {
       "id": "autotube/2026-12-18-short-12",
       "at": "2026-12-18T17:46:40+00:00"
+    },
+    {
+      "id": "autotube/2026-12-19-short-13",
+      "at": "2026-12-19T17:12:33+00:00"
     }
   ]
 }
