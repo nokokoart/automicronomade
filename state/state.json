@@ -21,8 +21,8 @@
       "label": "Balance"
     },
     "1fYhMgIGvtqPCTFSjoDX7Jtf2t2zNyice": {
-      "count": 2,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 3,
+      "last": "2026-12-20T05:38:41+00:00",
       "label": "Micronomade meets Sustrai Labea (Don Camilo- Sr. Wilson- Peter Youthman- Bly Shei- Rebel I)"
     },
     "1Mjh6VHTuZvnJuwa--Kr6wpW7Dd9zK747": {
@@ -56,8 +56,8 @@
       "label": "O_._R_._C. Siniestro (Full Album)"
     },
     "1v0LQen5Yt3RvD9GpiGl-b2xWfhFBDfhJ": {
-      "count": 2,
-      "last": "2026-12-13T09:07:39+00:00",
+      "count": 3,
+      "last": "2026-12-20T05:38:41+00:00",
       "label": "Hecho en Mexico"
     },
     "1jO3QCp2K_WvXxtxK3FVNhLCwQToAqbIa": {
@@ -81,8 +81,8 @@
       "label": "Jah Rules"
     },
     "14zDHZuD-ralkj38QKZWjY5WarZkEN5Cv": {
-      "count": 1,
-      "last": "2026-12-10T09:32:44+00:00",
+      "count": 2,
+      "last": "2026-12-20T05:38:41+00:00",
       "label": "Galaxias"
     },
     "1FHV-L8G7i39tfL8JdU6yz1q5qhMoQtOk": {
@@ -121,8 +121,8 @@
       "label": "Wallar"
     },
     "1TV1iFOUIkLiE7ktoqTo9g31Njv8VKtyl": {
-      "count": 1,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 2,
+      "last": "2026-12-20T05:38:41+00:00",
       "label": "Juvenile Steppa"
     },
     "1zS6jS2-DDoxWxFgLT43bF9rQK8D2qDxF": {
@@ -209,6 +209,21 @@
       "count": 1,
       "last": "2026-12-19T05:43:27+00:00",
       "label": "DIGITALL + DUB ft. Aiivan"
+    },
+    "1Xym-vrm0h8gNcv3wbSSxpWD3T6G4VYYY": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "JAH RULES"
+    },
+    "1vgZ7PMOt7mLuDnhoZ4npa8QefktrXMEi": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Falling Skies"
+    },
+    "1_YOGDbXsatc0XUiy4qRca3ErESVNS0_n": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "(Mr. Ites Remix) More Steppers"
     }
   },
   "tracks": {
@@ -656,6 +671,41 @@
       "count": 1,
       "last": "2026-12-19T17:12:34+00:00",
       "label": "Bonfire"
+    },
+    "1A3lknrBaTZJO3_H-8LYjtAT_JzR3ngnw": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Juvenile Steppa Dub version"
+    },
+    "1kMJfxdHwRvZhT7r2gWE1i0ofNqQ2z64N": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Have to fly"
+    },
+    "1EgJs17RpNVr-b6V2aoQfw8dduY14cTRj": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Latinoamérica Steppa (Micronomade vocals)"
+    },
+    "1GnS7SH6Tf53wJpJksbUPPu9esXc8LQ3S": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Jah Rules"
+    },
+    "1S33OSXMzzwP8e0zna38RXhnI4C4_ojlz": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Dubbing Skies"
+    },
+    "1yNw9xW7u43IvimAmLBSaCGYfwsZZG11g": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "More Dub (Mr. Ites Version)"
+    },
+    "1HZD80rUF14NPJv5dGccV7MHCNpZe-sx4": {
+      "count": 1,
+      "last": "2026-12-20T05:38:41+00:00",
+      "label": "Baby Boom"
     }
   },
   "history": [
@@ -1215,11 +1265,34 @@
           "due": "2026-12-19T20:12:33.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-20T05:38:41+00:00",
+      "mode": "compilation",
+      "title": "Dub Session for Deep Focus & Bass | Micronomade Dub | Wami Records",
+      "seconds": 1587,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_5.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_6.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2769d8169ec0e4a414042d",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=DNutG7b4yKw"
+      }
     }
   ],
   "counters": {
     "short": 13,
-    "compilation": 13
+    "compilation": 14
   },
   "hosted": [
     {
