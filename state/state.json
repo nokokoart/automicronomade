@@ -706,6 +706,11 @@
       "count": 1,
       "last": "2026-12-20T05:38:41+00:00",
       "label": "Baby Boom"
+    },
+    "1xeM81c-E7DWxuZdTz4VSE5KXAgxnZ71C": {
+      "count": 1,
+      "last": "2026-12-20T17:25:59+00:00",
+      "label": "Digitall ft. Aiivan"
     }
   },
   "history": [
@@ -1288,10 +1293,32 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=DNutG7b4yKw"
       }
+    },
+    {
+      "at": "2026-12-20T17:25:59+00:00",
+      "mode": "short",
+      "title": "Digitall ft. Aiivan | Micronomade Dub · steppa for the low end #shorts",
+      "seconds": 23,
+      "visuals": [
+        "cover:DIGITALL + DUB ft. Aiivan"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b280fa70a2e7b2b4283d163",
+        "due": "2026-12-20T20:25:58.000Z",
+        "hosted": "autotube/2026-12-20-short-14",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b280fa778d95f3ab203c944",
+          "due": "2026-12-20T20:25:59.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 13,
+    "short": 14,
     "compilation": 14
   },
   "hosted": [
@@ -1306,6 +1333,10 @@
     {
       "id": "autotube/2026-12-19-short-13",
       "at": "2026-12-19T17:12:33+00:00"
+    },
+    {
+      "id": "autotube/2026-12-20-short-14",
+      "at": "2026-12-20T17:25:58+00:00"
     }
   ]
 }
