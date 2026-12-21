@@ -761,6 +761,11 @@
       "count": 1,
       "last": "2026-12-21T06:17:10+00:00",
       "label": "CHUSTERFIELD & RASTACHAI meets WALLAR RMX"
+    },
+    "1zTM1iHpCMQQN70AKZHVaLNUENdv343TK": {
+      "count": 1,
+      "last": "2026-12-21T21:10:50+00:00",
+      "label": "Iztapalapa Riddim"
     }
   },
   "history": [
@@ -1388,21 +1393,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=4AuEQ5ascdk"
       }
+    },
+    {
+      "at": "2026-12-21T21:10:50+00:00",
+      "mode": "short",
+      "title": "Iztapalapa Riddim — Micronomade & Afrikan Dub ft. Benjaminz #dub #steppa",
+      "seconds": 27,
+      "visuals": [
+        "cover:Hecho en Mexico"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2995d9ea0c81de3755995c",
+        "due": "2026-12-22T00:10:48.000Z",
+        "hosted": "autotube/2026-12-21-short-15",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2995d9715798936f7a4121",
+          "due": "2026-12-22T00:10:49.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 14,
+    "short": 15,
     "compilation": 15
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-17-short-11",
-      "at": "2026-12-17T17:59:32+00:00"
-    },
-    {
-      "id": "autotube/2026-12-18-short-12",
-      "at": "2026-12-18T17:46:40+00:00"
-    },
     {
       "id": "autotube/2026-12-19-short-13",
       "at": "2026-12-19T17:12:33+00:00"
@@ -1410,6 +1429,10 @@
     {
       "id": "autotube/2026-12-20-short-14",
       "at": "2026-12-20T17:25:58+00:00"
+    },
+    {
+      "id": "autotube/2026-12-21-short-15",
+      "at": "2026-12-21T21:10:48+00:00"
     }
   ]
 }
