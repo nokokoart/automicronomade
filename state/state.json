@@ -239,6 +239,11 @@
       "count": 1,
       "last": "2026-12-21T06:17:10+00:00",
       "label": "WALLAR"
+    },
+    "1XOsyyJUEDDbYQhM7sDCVHCDldqqnUfLe": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Dubwise"
     }
   },
   "tracks": {
@@ -766,6 +771,31 @@
       "count": 1,
       "last": "2026-12-21T21:10:50+00:00",
       "label": "Iztapalapa Riddim"
+    },
+    "18r8HIqnbxq-zuS064sEmum2a-zRbyOUa": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Dubwise"
+    },
+    "1gKqhlpUoCpWOWZfc-KQOeRixQtD2GHX7": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Voy Firme"
+    },
+    "1xvfs37yt3kSGilcQtQ2fqWkfT_fr220-": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Hey, Rey, Levantate"
+    },
+    "15uaaV4Q2ad2Z7teODV5MepM1tXriBgER": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Kinky Reggae"
+    },
+    "1Pw7-ZsIuDwoK_qK5NK5B149JmHsrZgph": {
+      "count": 1,
+      "last": "2026-12-22T03:33:57+00:00",
+      "label": "Miel de Amor"
     }
   },
   "history": [
@@ -1415,11 +1445,28 @@
           "due": "2026-12-22T00:10:49.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-22T03:33:57+00:00",
+      "mode": "compilation",
+      "title": "Dubwise · Full EP Stream | Roots Dub | Wami Records",
+      "seconds": 1398,
+      "visuals": [
+        "cover:Dubwise"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b29ef85e627d461f31f8317",
+        "status": "publishing",
+        "url": null
+      }
     }
   ],
   "counters": {
     "short": 15,
-    "compilation": 15
+    "compilation": 16
   },
   "hosted": [
     {
