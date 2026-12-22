@@ -796,6 +796,11 @@
       "count": 1,
       "last": "2026-12-22T03:33:57+00:00",
       "label": "Miel de Amor"
+    },
+    "1S4nDe31q7TCR1puZRvUGT9H6gF-tBxlE": {
+      "count": 1,
+      "last": "2026-12-22T19:48:29+00:00",
+      "label": "Raff_a_Dub Remix"
     }
   },
   "history": [
@@ -1462,17 +1467,35 @@
         "status": "publishing",
         "url": null
       }
+    },
+    {
+      "at": "2026-12-22T19:48:29+00:00",
+      "mode": "short",
+      "title": "Raff_a_Dub Remix | Micronomade Dub · steppa for the low end #shorts",
+      "seconds": 24,
+      "visuals": [
+        "cover:Mr. Fox Remixes (Various Artists)"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2ad40c686d599fa873e7b5",
+        "due": "2026-12-22T22:48:27.000Z",
+        "hosted": "autotube/2026-12-22-short-16",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2ad40d8eb991d929742a2c",
+          "due": "2026-12-22T22:48:28.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 15,
+    "short": 16,
     "compilation": 16
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-19-short-13",
-      "at": "2026-12-19T17:12:33+00:00"
-    },
     {
       "id": "autotube/2026-12-20-short-14",
       "at": "2026-12-20T17:25:58+00:00"
@@ -1480,6 +1503,10 @@
     {
       "id": "autotube/2026-12-21-short-15",
       "at": "2026-12-21T21:10:48+00:00"
+    },
+    {
+      "id": "autotube/2026-12-22-short-16",
+      "at": "2026-12-22T19:48:27+00:00"
     }
   ]
 }
