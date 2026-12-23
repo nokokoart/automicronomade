@@ -81,8 +81,8 @@
       "label": "Jah Rules"
     },
     "14zDHZuD-ralkj38QKZWjY5WarZkEN5Cv": {
-      "count": 2,
-      "last": "2026-12-20T05:38:41+00:00",
+      "count": 3,
+      "last": "2026-12-23T06:32:32+00:00",
       "label": "Galaxias"
     },
     "1FHV-L8G7i39tfL8JdU6yz1q5qhMoQtOk": {
@@ -106,8 +106,8 @@
       "label": "Run di Dub (Final Chapter) Afrikan Dub & Wallar Beats"
     },
     "15Lg_BacM_Bp_IkR2qHBqT2xySGQz_CGy": {
-      "count": 1,
-      "last": "2026-12-10T09:32:44+00:00",
+      "count": 2,
+      "last": "2026-12-23T06:32:32+00:00",
       "label": "10 Pounds of Collie RMX & DUB"
     },
     "1R_8mULtiPmlldVmdaI-avAM1pe5EGxqC": {
@@ -131,8 +131,8 @@
       "label": "Tempos Difíceis + Dub"
     },
     "1SG1FE-bJdgaGy5ByOo6pt59HGv0hLSzd": {
-      "count": 4,
-      "last": "2026-12-21T06:17:10+00:00",
+      "count": 5,
+      "last": "2026-12-23T06:32:32+00:00",
       "label": "Faça Você Mesmo"
     },
     "1hRVcMG2-QGIB6QD8mtuOHWhP_hWdsJOa": {
@@ -141,8 +141,8 @@
       "label": "More Steppers (The Remixes) Micronomade ft. Benjaminz"
     },
     "14wGWsYTg5mZg3BwCH4ENYfHwT2FKq3Eq": {
-      "count": 4,
-      "last": "2026-12-21T06:17:10+00:00",
+      "count": 5,
+      "last": "2026-12-23T06:32:32+00:00",
       "label": "Llegué"
     },
     "1KLem9eMIEbBymUijyox_T8Ec9jQNqF1Y": {
@@ -244,6 +244,11 @@
       "count": 1,
       "last": "2026-12-22T03:33:57+00:00",
       "label": "Dubwise"
+    },
+    "1v_RSv6PvDmkeUuZJ5hYd-pfg0EyrM30H": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "Micronomade"
     }
   },
   "tracks": {
@@ -801,6 +806,31 @@
       "count": 1,
       "last": "2026-12-22T19:48:29+00:00",
       "label": "Raff_a_Dub Remix"
+    },
+    "1Df0qO1qLVePDGhwy-yXKMwjJxuTi1cg7": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "Meditate"
+    },
+    "17fWPGl60Sc2VBiVL824szzomgazeZ362": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "Bode"
+    },
+    "1-OTKCa-w0v7hHwKIZ4lj5OGkV68ZS1uz": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "Cumpliendo Sueños ft. El Mono Blanco"
+    },
+    "1nZIlUbTsKVqc3cj7UmcGyoERjRNj558d": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "Prendete una fina (Afrikan Dub RMX) ft. Panplata & Luchiano"
+    },
+    "1P2kDTbPoJCTv6KpWZLbD52gLlOSv_z5S": {
+      "count": 1,
+      "last": "2026-12-23T06:32:32+00:00",
+      "label": "10 Pounds of Dub"
     }
   },
   "history": [
@@ -1489,11 +1519,32 @@
           "due": "2026-12-22T22:48:28.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-23T06:32:32+00:00",
+      "mode": "compilation",
+      "title": "25 Min of Heavy Roots Dub | Soundsystem Mix | Wami Records",
+      "seconds": 1633,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2b6af156d8ede5ab7bfa18",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=Lcer8ARXSmg"
+      }
     }
   ],
   "counters": {
     "short": 16,
-    "compilation": 16
+    "compilation": 17
   },
   "hosted": [
     {
