@@ -831,6 +831,11 @@
       "count": 1,
       "last": "2026-12-23T06:32:32+00:00",
       "label": "10 Pounds of Dub"
+    },
+    "1pAafucw-WzbR58JE_Fbd9X-uSSoEyr-e": {
+      "count": 1,
+      "last": "2026-12-23T19:13:51+00:00",
+      "label": "Dem Style Yah! feat. Dj Nelson"
     }
   },
   "history": [
@@ -1540,17 +1545,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=Lcer8ARXSmg"
       }
+    },
+    {
+      "at": "2026-12-23T19:13:51+00:00",
+      "mode": "short",
+      "title": "Dem Style Yah! feat. Dj Nelson — Micronomade Dub #dub #steppa",
+      "seconds": 28,
+      "visuals": [
+        "cover:Micronomade meets Benjaminz"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2c1d6ec060091c4481730c",
+        "due": "2026-12-23T22:13:50.000Z",
+        "hosted": "autotube/2026-12-23-short-17",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2c1d6f3bd26f9f13f18d78",
+          "due": "2026-12-23T22:13:51.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 16,
+    "short": 17,
     "compilation": 17
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-20-short-14",
-      "at": "2026-12-20T17:25:58+00:00"
-    },
     {
       "id": "autotube/2026-12-21-short-15",
       "at": "2026-12-21T21:10:48+00:00"
@@ -1558,6 +1581,10 @@
     {
       "id": "autotube/2026-12-22-short-16",
       "at": "2026-12-22T19:48:27+00:00"
+    },
+    {
+      "id": "autotube/2026-12-23-short-17",
+      "at": "2026-12-23T19:13:50+00:00"
     }
   ]
 }
