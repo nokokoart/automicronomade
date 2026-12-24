@@ -861,6 +861,11 @@
       "count": 1,
       "last": "2026-12-24T06:42:29+00:00",
       "label": "Blessed Dub"
+    },
+    "15VfX7Q5cSFLkZVDNc0587G0Ol8T-7Yuc": {
+      "count": 1,
+      "last": "2026-12-24T18:56:49+00:00",
+      "label": "Tomorrow"
     }
   },
   "history": [
@@ -1609,10 +1614,32 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=JLnV6DNQvI0"
       }
+    },
+    {
+      "at": "2026-12-24T18:56:49+00:00",
+      "mode": "short",
+      "title": "Tomorrow | Spiritual Blaze · steppa for the low end #shorts",
+      "seconds": 26,
+      "visuals": [
+        "cover:Micronomade"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2d6af1bc1a406ff0b891bf",
+        "due": "2026-12-24T21:56:48.000Z",
+        "hosted": "autotube/2026-12-24-short-18",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2d6af1780f48bf2a799666",
+          "due": "2026-12-24T21:56:49.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 17,
+    "short": 18,
     "compilation": 18
   },
   "hosted": [
@@ -1627,6 +1654,10 @@
     {
       "id": "autotube/2026-12-23-short-17",
       "at": "2026-12-23T19:13:50+00:00"
+    },
+    {
+      "id": "autotube/2026-12-24-short-18",
+      "at": "2026-12-24T18:56:48+00:00"
     }
   ]
 }
