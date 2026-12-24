@@ -249,6 +249,11 @@
       "count": 1,
       "last": "2026-12-23T06:32:32+00:00",
       "label": "Micronomade"
+    },
+    "1W1b1IWT4YlUPR5Jz1q8EoLS0OcTzNe17": {
+      "count": 1,
+      "last": "2026-12-24T06:42:29+00:00",
+      "label": "Natty Dread"
     }
   },
   "tracks": {
@@ -836,6 +841,26 @@
       "count": 1,
       "last": "2026-12-23T19:13:51+00:00",
       "label": "Dem Style Yah! feat. Dj Nelson"
+    },
+    "1Y1V-dQx9y4FPKRdvKwekRyGUDLmXnQF8": {
+      "count": 1,
+      "last": "2026-12-24T06:42:29+00:00",
+      "label": "Natty Dread"
+    },
+    "1__e6yp0W7q3oof81OSSbJsRlr9SrPDzK": {
+      "count": 1,
+      "last": "2026-12-24T06:42:29+00:00",
+      "label": "Natty Dub"
+    },
+    "16IHvbeW-ABG-Om2X8IDfFFsZdFykJod7": {
+      "count": 1,
+      "last": "2026-12-24T06:42:29+00:00",
+      "label": "Dub & Dread"
+    },
+    "1IMarBtCAuroYEY4IXPlUpo_ygvcTLAs2": {
+      "count": 1,
+      "last": "2026-12-24T06:42:29+00:00",
+      "label": "Blessed Dub"
     }
   },
   "history": [
@@ -1567,11 +1592,28 @@
           "due": "2026-12-23T22:13:51.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-24T06:42:29+00:00",
+      "mode": "compilation",
+      "title": "Natty Dread · Full EP Stream | Roots Dub | Wami Records",
+      "seconds": 992,
+      "visuals": [
+        "cover:Natty Dread"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2cbebfb0943e83d7d4c0d3",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=JLnV6DNQvI0"
+      }
     }
   ],
   "counters": {
     "short": 17,
-    "compilation": 17
+    "compilation": 18
   },
   "hosted": [
     {
