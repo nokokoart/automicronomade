@@ -896,6 +896,11 @@
       "count": 1,
       "last": "2026-12-25T06:57:43+00:00",
       "label": "Tempos Difíceis Dub"
+    },
+    "1xiKDKhpJnEipZjrT69s5F_d25Z7pKAU7": {
+      "count": 1,
+      "last": "2026-12-25T18:51:16+00:00",
+      "label": "Wallar Version"
     }
   },
   "history": [
@@ -1688,17 +1693,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=pVbmgRi9OeQ"
       }
+    },
+    {
+      "at": "2026-12-25T18:51:16+00:00",
+      "mode": "short",
+      "title": "Wallar Version — Micronomade ft.Sugar Selektah #dub #steppa",
+      "seconds": 30,
+      "visuals": [
+        "cover:Coyllur"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2ebb232b0a871074ed9f54",
+        "due": "2026-12-25T21:51:15.000Z",
+        "hosted": "autotube/2026-12-25-short-19",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2ebb249150bd720a5b9f1c",
+          "due": "2026-12-25T21:51:15.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 18,
+    "short": 19,
     "compilation": 19
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-21-short-15",
-      "at": "2026-12-21T21:10:48+00:00"
-    },
     {
       "id": "autotube/2026-12-22-short-16",
       "at": "2026-12-22T19:48:27+00:00"
@@ -1710,6 +1733,10 @@
     {
       "id": "autotube/2026-12-24-short-18",
       "at": "2026-12-24T18:56:48+00:00"
+    },
+    {
+      "id": "autotube/2026-12-25-short-19",
+      "at": "2026-12-25T18:51:15+00:00"
     }
   ]
 }
