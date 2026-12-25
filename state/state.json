@@ -6,8 +6,8 @@
       "label": "Africa"
     },
     "1g2t16NpIvX9YMFQNjcejrK0ra6j5xCyM": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "No Nah Dem"
     },
     "1loBK0zpCZRr0Xmp-2uPAgYsAkuoOcM0C": {
@@ -86,18 +86,18 @@
       "label": "Galaxias"
     },
     "1FHV-L8G7i39tfL8JdU6yz1q5qhMoQtOk": {
-      "count": 2,
-      "last": "2026-12-21T06:17:10+00:00",
+      "count": 3,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "Micronomade meets EZB"
     },
     "1r-UmCas-qJ_rHKgED4Qjt2UlVbsL_RNY": {
-      "count": 2,
-      "last": "2026-12-18T05:53:42+00:00",
+      "count": 3,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "Kosmik"
     },
     "1tNqAXo1QzM1O1iu6TA3ZW0NcVI7KJRGz": {
-      "count": 2,
-      "last": "2026-12-16T09:32:31+00:00",
+      "count": 3,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter one)"
     },
     "18RInYDjueEMxh4aipx9oRYfSOpPy_ULA": {
@@ -126,13 +126,13 @@
       "label": "Juvenile Steppa"
     },
     "1zS6jS2-DDoxWxFgLT43bF9rQK8D2qDxF": {
-      "count": 1,
-      "last": "2026-12-12T11:04:00+00:00",
+      "count": 2,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "Tempos Difíceis + Dub"
     },
     "1SG1FE-bJdgaGy5ByOo6pt59HGv0hLSzd": {
-      "count": 5,
-      "last": "2026-12-23T06:32:32+00:00",
+      "count": 6,
+      "last": "2026-12-25T06:57:43+00:00",
       "label": "Faça Você Mesmo"
     },
     "1hRVcMG2-QGIB6QD8mtuOHWhP_hWdsJOa": {
@@ -866,6 +866,36 @@
       "count": 1,
       "last": "2026-12-24T18:56:49+00:00",
       "label": "Tomorrow"
+    },
+    "1qRI9wUu_dGC4A2S5WlQOeTti8Dw9HaT8": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "PRENDETE UNA FINA (Afrikan Dub REMIX) Dub Version (Wallar Beats)"
+    },
+    "14b2Ez9iY85Gv9-rDCFF-4o6t7kWumnlG": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "Astral Dubwaves"
+    },
+    "14ewVbO11H-2NgibN_BZp3jJNYIeUev3u": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "No Nah Dem (RMX x Wave)"
+    },
+    "1b2Nu2lW1mjeY8_Wr516hTOxWyYzRoGAS": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "Di Letter ft. Benjaminz"
+    },
+    "1zGSLoFcdoEcNbo4ms1u4CB3cmWCwi85t": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "The New Age"
+    },
+    "1KODmo1HvJrs4nwxLxEeyi6jK8bQQ4S9Z": {
+      "count": 1,
+      "last": "2026-12-25T06:57:43+00:00",
+      "label": "Tempos Difíceis Dub"
     }
   },
   "history": [
@@ -1636,11 +1666,33 @@
           "due": "2026-12-24T21:56:49.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-25T06:57:43+00:00",
+      "mode": "compilation",
+      "title": "Soundsystem Dub Mix — 20 Minutes of Low End | Wami Records",
+      "seconds": 1406,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_5.png"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2e13daf2ba630afb577b70",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=pVbmgRi9OeQ"
+      }
     }
   ],
   "counters": {
     "short": 18,
-    "compilation": 18
+    "compilation": 19
   },
   "hosted": [
     {
