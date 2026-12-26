@@ -901,6 +901,11 @@
       "count": 1,
       "last": "2026-12-25T18:51:16+00:00",
       "label": "Wallar Version"
+    },
+    "16rqJthmn9lGyC9V6OxUJjhlQJ7s8vNaU": {
+      "count": 1,
+      "last": "2026-12-26T17:45:51+00:00",
+      "label": "Dub Provider - Newen Dubz, AntZoni Rubio"
     }
   },
   "history": [
@@ -1732,17 +1737,35 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=O1sMxBIgOCU"
       }
+    },
+    {
+      "at": "2026-12-26T17:45:51+00:00",
+      "mode": "short",
+      "title": "Dub Provider - Newen Dubz, AntZoni Rubio | AntZoni Rubio meets Newen Dubz · steppa for the low end…",
+      "seconds": 30,
+      "visuals": [
+        "cover:Provide Us"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2ffd4e08ffecf39e8fb131",
+        "due": "2026-12-26T20:45:50.000Z",
+        "hosted": "autotube/2026-12-26-short-20",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b2ffd4f3b7750b7ea173aea",
+          "due": "2026-12-26T20:45:50.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 19,
+    "short": 20,
     "compilation": 20
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-22-short-16",
-      "at": "2026-12-22T19:48:27+00:00"
-    },
     {
       "id": "autotube/2026-12-23-short-17",
       "at": "2026-12-23T19:13:50+00:00"
@@ -1754,6 +1777,10 @@
     {
       "id": "autotube/2026-12-25-short-19",
       "at": "2026-12-25T18:51:15+00:00"
+    },
+    {
+      "id": "autotube/2026-12-26-short-20",
+      "at": "2026-12-26T17:45:50+00:00"
     }
   ]
 }
