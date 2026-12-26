@@ -1,8 +1,8 @@
 {
   "releases": {
     "1NiH0NWGyOvmLkXY9Bk0emc9g-ar6OEhU": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-26T06:38:26+00:00",
       "label": "Africa"
     },
     "1g2t16NpIvX9YMFQNjcejrK0ra6j5xCyM": {
@@ -268,8 +268,8 @@
       "label": "Prakaash (Scratch B Mix)"
     },
     "1Frx41TeTz7WMIsT1dVskt6Norzq6mG1-": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-26T06:38:26+00:00",
       "label": "Africa Dub - Wallar Cut"
     },
     "1YKTZm2D4Sl9Yf0Jshr0xKpGov7ZHHWtF": {
@@ -423,8 +423,8 @@
       "label": "10 Pounds of Collie (RMX)"
     },
     "1xP3eful9jwOnayW8eNp9zoCP6xsiJoqw": {
-      "count": 1,
-      "last": "2026-12-11T06:00:17+00:00",
+      "count": 2,
+      "last": "2026-12-26T06:38:26+00:00",
       "label": "Africa - Wallar"
     },
     "1Skhm1vRVKL9dxCCz6bEer5HVny4VpPGl": {
@@ -443,8 +443,8 @@
       "label": "Sube la Montaña Remix"
     },
     "1mMuXFaK6ow_kNKZDc-fGqVqDYZgGwv1a": {
-      "count": 1,
-      "last": "2026-12-12T05:58:54+00:00",
+      "count": 2,
+      "last": "2026-12-26T06:38:26+00:00",
       "label": "Africa Dub - Scratch B Cut"
     },
     "1l_XxX1N06m7ot0Wx4vHaKdwChDm7RkpS": {
@@ -488,8 +488,8 @@
       "label": "King Robot - Dub Version"
     },
     "1PFaiKRph8vgnNrmAIkWOpCh955BP7nO3": {
-      "count": 1,
-      "last": "2026-12-13T04:41:04+00:00",
+      "count": 2,
+      "last": "2026-12-26T06:38:26+00:00",
       "label": "Africa - Scratch B"
     },
     "19mOto0AosyjMG6xJBUFCC_C44rrhCrZw": {
@@ -1715,11 +1715,28 @@
           "due": "2026-12-25T21:51:15.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-26T06:38:26+00:00",
+      "mode": "compilation",
+      "title": "Africa · Full EP Stream | Roots Dub | Wami Records",
+      "seconds": 1033,
+      "visuals": [
+        "cover:Africa"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b2f60c7be27d2c274a93caa",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=O1sMxBIgOCU"
+      }
     }
   ],
   "counters": {
     "short": 19,
-    "compilation": 19
+    "compilation": 20
   },
   "hosted": [
     {
