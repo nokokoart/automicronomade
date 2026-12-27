@@ -951,6 +951,11 @@
       "count": 1,
       "last": "2026-12-27T06:33:19+00:00",
       "label": "El Mundo Extra (Afrikan Dub)"
+    },
+    "14QnzTb3CaT3_SHnNrwtvUOezaWU0-nVm": {
+      "count": 1,
+      "last": "2026-12-27T18:09:17+00:00",
+      "label": "Island Dub"
     }
   },
   "history": [
@@ -1821,17 +1826,35 @@
         "status": "publishing",
         "url": null
       }
+    },
+    {
+      "at": "2026-12-27T18:09:17+00:00",
+      "mode": "short",
+      "title": "Island Dub — Island Bwoy #dub #steppa",
+      "seconds": 26,
+      "visuals": [
+        "cover:Wallar & Benjaminz"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b31544c65381f754b4ddeb9",
+        "due": "2026-12-27T21:09:16.000Z",
+        "hosted": "autotube/2026-12-27-short-21",
+        "instagram": "sin Reel (instagram.reel: false)",
+        "instagram_story": {
+          "id": "6b31544dff2c8162da7c2e8a",
+          "due": "2026-12-27T21:09:17.000Z"
+        }
+      }
     }
   ],
   "counters": {
-    "short": 20,
+    "short": 21,
     "compilation": 21
   },
   "hosted": [
-    {
-      "id": "autotube/2026-12-23-short-17",
-      "at": "2026-12-23T19:13:50+00:00"
-    },
     {
       "id": "autotube/2026-12-24-short-18",
       "at": "2026-12-24T18:56:48+00:00"
@@ -1843,6 +1866,10 @@
     {
       "id": "autotube/2026-12-26-short-20",
       "at": "2026-12-26T17:45:50+00:00"
+    },
+    {
+      "id": "autotube/2026-12-27-short-21",
+      "at": "2026-12-27T18:09:16+00:00"
     }
   ]
 }
