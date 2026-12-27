@@ -31,8 +31,8 @@
       "label": "Equality"
     },
     "1DpFC4OI4ClzyKW9YQIKky3IejqSAVfsj": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-27T06:33:19+00:00",
       "label": "The World is Dubbing (Remixes & Dubs)"
     },
     "1qBP9Ps3-sMscYPmpWkXtOd3BhKh6R2fw": {
@@ -298,8 +298,8 @@
       "label": "I Sax ft. Brooks Hatlen"
     },
     "1eunLctHAIsY6qd7cZL1xAFb9omtHE8Zn": {
-      "count": 1,
-      "last": "2026-12-07T01:05:16+00:00",
+      "count": 2,
+      "last": "2026-12-27T06:33:19+00:00",
       "label": "The World is in Crisis (Newen Dubz)"
     },
     "1EOdUGCTIqXyRpKBOchUSyUfh4GXeiho1": {
@@ -623,8 +623,8 @@
       "label": "Afrikan Dub & Lasai - MORE MUZZIK DUBPLATE (Dub Version) Wallar Beats"
     },
     "1HGXEUFVtpPPAtZNSrVNMIdXDnQQCVPfN": {
-      "count": 1,
-      "last": "2026-12-17T17:59:33+00:00",
+      "count": 2,
+      "last": "2026-12-27T06:33:19+00:00",
       "label": "The World is Midi (Dub Master Inna Midi Dub Yard)"
     },
     "1CvdX0j6IiQQnKtrAjNn9OJ8HjhFoJacw": {
@@ -906,6 +906,51 @@
       "count": 1,
       "last": "2026-12-26T17:45:51+00:00",
       "label": "Dub Provider - Newen Dubz, AntZoni Rubio"
+    },
+    "1HhO-FED69K-L3G3TLMco0Bn_dwZcw2Kj": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "Dub is Shaking (BubbaYagga Sound)"
+    },
+    "1iRLz4GeNVquIyXF6CgKwC1wfZqHi6m2k": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "The World is a Dubwise (Selector Conciencia)"
+    },
+    "1HAMqi2vNDmVDq61juA8RgHSp4KX13fEi": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "O Mundo está Adubando (Abudub)"
+    },
+    "1wrxQPEW-qu0RxVCLMD2ABia816kZ72MX": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "The World is Under Pressure (Masaki Pressure)"
+    },
+    "1wn-PaJCFx7s23W1i7jSfJm5Eo2myClRJ": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "The World is Trembling (Afrikan Dub - Chuchumayu)"
+    },
+    "1nsW8yK2gqKi27u9XXFWDQQwtpt2NqREK": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "The World is a RMX (Micronomade)"
+    },
+    "1n-acTAEGaKhIdURnnebMQKAmNxRMOju5": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "The World is Skanking (Zero One)"
+    },
+    "1PvVRpCOknIh8j-QbfG4KOclu3imGVBGY": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "El Mundo se está Sacudiendo (Xolotl Dub"
+    },
+    "1UNJNZzi1Lvk4F_iEtLrbxe4u1blMZ4j0": {
+      "count": 1,
+      "last": "2026-12-27T06:33:19+00:00",
+      "label": "El Mundo Extra (Afrikan Dub)"
     }
   },
   "history": [
@@ -1759,11 +1804,28 @@
           "due": "2026-12-26T20:45:50.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-27T06:33:19+00:00",
+      "mode": "compilation",
+      "title": "The World is Dubbing (Remixes & Dubs) — Full Album | Micronomade ft. Antzoni Rubio | Wami Records",
+      "seconds": 2482,
+      "visuals": [
+        "cover:The World is Dubbing (Remixes & Dubs)"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b30b11350c3edf545b98003",
+        "status": "publishing",
+        "url": null
+      }
     }
   ],
   "counters": {
     "short": 20,
-    "compilation": 20
+    "compilation": 21
   },
   "hosted": [
     {
