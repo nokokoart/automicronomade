@@ -46,8 +46,8 @@
       "label": "Magia"
     },
     "1f4kcGAaCKlBOrL2qVlt2nGfSFgRFRU8D": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-28T07:22:48+00:00",
       "label": "Mr. Fox Remixes (Various Artists)"
     },
     "1NSnRATEHDCJJmqmzGN8w4RSxA7eAUphs": {
@@ -61,8 +61,8 @@
       "label": "Hecho en Mexico"
     },
     "1jO3QCp2K_WvXxtxK3FVNhLCwQToAqbIa": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-28T07:22:48+00:00",
       "label": "Micronomade meets Benjaminz"
     },
     "1NkMkSH0BJNskevKCVISGFMQPmqqVTqWC": {
@@ -101,8 +101,8 @@
       "label": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter one)"
     },
     "18RInYDjueEMxh4aipx9oRYfSOpPy_ULA": {
-      "count": 2,
-      "last": "2026-12-16T09:32:31+00:00",
+      "count": 3,
+      "last": "2026-12-28T07:22:48+00:00",
       "label": "Run di Dub (Final Chapter) Afrikan Dub & Wallar Beats"
     },
     "15Lg_BacM_Bp_IkR2qHBqT2xySGQz_CGy": {
@@ -141,8 +141,8 @@
       "label": "More Steppers (The Remixes) Micronomade ft. Benjaminz"
     },
     "14wGWsYTg5mZg3BwCH4ENYfHwT2FKq3Eq": {
-      "count": 5,
-      "last": "2026-12-23T06:32:32+00:00",
+      "count": 6,
+      "last": "2026-12-28T07:22:48+00:00",
       "label": "Llegué"
     },
     "1KLem9eMIEbBymUijyox_T8Ec9jQNqF1Y": {
@@ -186,8 +186,8 @@
       "label": "Afrikan Dub & Wallar Beats . RUN DI DUB (chapter two)"
     },
     "17Vo1_m6DWBUitfYKULNe-WXiDHD2QQJL": {
-      "count": 1,
-      "last": "2026-12-18T05:53:42+00:00",
+      "count": 2,
+      "last": "2026-12-28T07:22:48+00:00",
       "label": "NO MORE HATE + DUB"
     },
     "12foe2RRaGc5071K-cPIKEfqE-RdFDqPp": {
@@ -956,6 +956,36 @@
       "count": 1,
       "last": "2026-12-27T18:09:17+00:00",
       "label": "Island Dub"
+    },
+    "1Asj2atC_pj5croRAuOBUKduG9cFbtUfz": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "Children Of Jacob - LAST FIGHT (Afrikan Dub REMIX) Dub Version (Wallar Beats)"
+    },
+    "1ZQZtwrX1VgP4clIM59maDi6d-54rChxm": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "Big FyahBall ft. Fly Katanah, Ras Makka, INI Jahtoni & AdKore"
+    },
+    "1mvgdEJ6DZV5xxM_KRxaFh-iGIBpPNQk0": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "No More Hate"
+    },
+    "1G9y1232ZEUnnKsJ0qeCTBPoQ9kxwnRq6": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "Original Style"
+    },
+    "19XsSvf-uo6GjsthXlKNc9ecqcyPBx6Za": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "Mr. Ites Remix (Dub)"
+    },
+    "1_i1sxWrxidrY1vsARxOQyFL4RhCP9d7g": {
+      "count": 1,
+      "last": "2026-12-28T07:22:48+00:00",
+      "label": "Mr. Ites Remix"
     }
   },
   "history": [
@@ -1848,11 +1878,33 @@
           "due": "2026-12-27T21:09:17.000Z"
         }
       }
+    },
+    {
+      "at": "2026-12-28T07:22:48+00:00",
+      "mode": "compilation",
+      "title": "Dub Session for Deep Focus & Bass | Micronomade Dub | Wami Records",
+      "seconds": 1398,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b320e3c107a4b691916d91c",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=M_J3Ucu-1iA"
+      }
     }
   ],
   "counters": {
     "short": 21,
-    "compilation": 21
+    "compilation": 22
   },
   "hosted": [
     {
