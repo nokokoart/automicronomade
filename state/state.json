@@ -61,13 +61,13 @@
       "label": "Hecho en Mexico"
     },
     "1jO3QCp2K_WvXxtxK3FVNhLCwQToAqbIa": {
-      "count": 2,
-      "last": "2026-12-28T07:22:48+00:00",
+      "count": 3,
+      "last": "2026-12-29T03:40:46+00:00",
       "label": "Micronomade meets Benjaminz"
     },
     "1NkMkSH0BJNskevKCVISGFMQPmqqVTqWC": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-29T03:40:46+00:00",
       "label": "Natural Whispers (EP) Afrikan Dub & Wallar Beats"
     },
     "1enQopWgYxLKzwzH7Xmg2zYlPIjUQ_zur": {
@@ -191,8 +191,8 @@
       "label": "NO MORE HATE + DUB"
     },
     "12foe2RRaGc5071K-cPIKEfqE-RdFDqPp": {
-      "count": 1,
-      "last": "2026-12-18T05:53:42+00:00",
+      "count": 2,
+      "last": "2026-12-29T03:40:46+00:00",
       "label": "Sweet Versions . Micronomade & Jah Wala + friends"
     },
     "1_eH0D-goPig-szdc4F3i9r3hNo0ZRZw9": {
@@ -254,6 +254,11 @@
       "count": 1,
       "last": "2026-12-24T06:42:29+00:00",
       "label": "Natty Dread"
+    },
+    "1ATjGv5sCut68eowoTBJZYHOO4RoKArXM": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Over The Oceans"
     }
   },
   "tracks": {
@@ -986,6 +991,36 @@
       "count": 1,
       "last": "2026-12-28T07:22:48+00:00",
       "label": "Mr. Ites Remix"
+    },
+    "1gOc0G8rm9Gv6-Ym_RfgroJjwiQ61skjy": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Over the Trees - Moisteppa ft. Anztoni Rubio"
+    },
+    "1wGnTgvGe4Bi0NeqH7zAPUG-Nt8JJLtOx": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Sweet Dub (Selector Conciencia)"
+    },
+    "1cJwFNK3Tc-lfqwS0fzyAsXjz_ipwo3_3": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Take Control"
+    },
+    "1LLs8bJ-2PhXufp3nDvRKWJMZmGq2QJFS": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Sweet (Afrikan Dub Remix)"
+    },
+    "1AIUyqerxYHu91qAgZB82uV_TrVuNg0SS": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Iboga"
+    },
+    "1fDhIZVhaTPzvPUNNqxxCdx-6qaDPZudA": {
+      "count": 1,
+      "last": "2026-12-29T03:40:46+00:00",
+      "label": "Money Affi Mek (B.A.D & Micronomade)"
     }
   },
   "history": [
@@ -1900,11 +1935,33 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=M_J3Ucu-1iA"
       }
+    },
+    {
+      "at": "2026-12-29T03:40:46+00:00",
+      "mode": "compilation",
+      "title": "Soundsystem Dub Mix — 20 Minutes of Low End | Wami Records",
+      "seconds": 1354,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.png",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b332bb04a4c6adc436d671f",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=uE0LmBhuV2s"
+      }
     }
   ],
   "counters": {
     "short": 21,
-    "compilation": 22
+    "compilation": 23
   },
   "hosted": [
     {
