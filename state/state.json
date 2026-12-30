@@ -71,8 +71,8 @@
       "label": "Natural Whispers (EP) Afrikan Dub & Wallar Beats"
     },
     "1enQopWgYxLKzwzH7Xmg2zYlPIjUQ_zur": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-30T07:14:18+00:00",
       "label": "Tune Up Di Sound"
     },
     "1bpruV8tsi8S7oMPBdJyJckDUPdZpmOG1": {
@@ -348,8 +348,8 @@
       "label": "Morning Glory I"
     },
     "1pGKW0k5sw3GlUxRlpP5Pj1IgtZBEqSfa": {
-      "count": 1,
-      "last": "2026-12-08T07:08:17+00:00",
+      "count": 2,
+      "last": "2026-12-30T07:14:18+00:00",
       "label": "Dub 2 Up Di Sound"
     },
     "1zoQE4wv__ceb03LMqhFNIlUR1MRjMJVE": {
@@ -528,8 +528,8 @@
       "label": "Mexico City (Benjaminz vocals)"
     },
     "1_1IaEdKsLvqoNtxZ-7EZBOk2lZMBPkxy": {
-      "count": 1,
-      "last": "2026-12-14T03:53:32+00:00",
+      "count": 2,
+      "last": "2026-12-30T07:14:18+00:00",
       "label": "Tune Up Di Sound"
     },
     "1KRaeyeDxnww67-TCZec05Y9nvsIapLK0": {
@@ -1021,6 +1021,16 @@
       "count": 1,
       "last": "2026-12-29T03:40:46+00:00",
       "label": "Money Affi Mek (B.A.D & Micronomade)"
+    },
+    "1fsHDrZnqhTbt-dlk90_zg7DQSv1OpjCT": {
+      "count": 1,
+      "last": "2026-12-30T07:14:18+00:00",
+      "label": "Version Up Di Sound"
+    },
+    "11lkVVUMnjXVEBY44ezUf5aMweqDZaRtu": {
+      "count": 1,
+      "last": "2026-12-30T07:14:18+00:00",
+      "label": "Dub Di Sound"
     }
   },
   "history": [
@@ -1957,11 +1967,28 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=uE0LmBhuV2s"
       }
+    },
+    {
+      "at": "2026-12-30T07:14:18+00:00",
+      "mode": "compilation",
+      "title": "Tune Up Di Sound · Full EP Stream | Roots Dub | Wami Records",
+      "seconds": 787,
+      "visuals": [
+        "cover:Tune Up Di Sound"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b34af2fb001075a88979152",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=C534yMH_WAo"
+      }
     }
   ],
   "counters": {
     "short": 21,
-    "compilation": 23
+    "compilation": 24
   },
   "hosted": [
     {
