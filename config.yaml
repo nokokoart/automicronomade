@@ -122,7 +122,7 @@ publish:
     hashtags: ["#dub", "#steppa", "#ukdub", "#steppers", "#soundsystem", "#dubmusic", "#reggae",
                "#wamirecords", "#bandcamp"]
   # Buffer solo publica Shorts de YouTube (no videos largos).
-  shorts_publisher: buffer     # buffer | zernio
+  shorts_publisher: zernio     # buffer | zernio  (Buffer free ya no publica en YouTube, dic 2026)
   # none = no se publican compilados largos (el workflow `compilation` queda solo para pruebas en seco).
   # zernio = se publican por Zernio (hace falta ZERNIO_API_KEY y el canal verificado por teléfono).
   long_publisher: zernio       # none | zernio
