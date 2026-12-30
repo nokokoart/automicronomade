@@ -1031,6 +1031,11 @@
       "count": 1,
       "last": "2026-12-30T07:14:18+00:00",
       "label": "Dub Di Sound"
+    },
+    "1csgtoiuJKr1uFBP1Qi5Zzjz_JrTLwkN1": {
+      "count": 1,
+      "last": "2026-12-30T21:33:45+00:00",
+      "label": "Getting Closer"
     }
   },
   "history": [
@@ -1984,10 +1989,27 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=C534yMH_WAo"
       }
+    },
+    {
+      "at": "2026-12-30T21:33:45+00:00",
+      "mode": "short",
+      "title": "Getting Closer | Wallar Beats · steppa for the low end #shorts",
+      "seconds": 28,
+      "visuals": [
+        "cover:Universe"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b3578b47db1fa59a61949e6",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=3XkcQwLp_4M"
+      }
     }
   ],
   "counters": {
-    "short": 21,
+    "short": 22,
     "compilation": 24
   },
   "hosted": [
