@@ -76,8 +76,8 @@
       "label": "Tune Up Di Sound"
     },
     "1bpruV8tsi8S7oMPBdJyJckDUPdZpmOG1": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules"
     },
     "14zDHZuD-ralkj38QKZWjY5WarZkEN5Cv": {
@@ -358,28 +358,28 @@
       "label": "Prakaash Dub (Wallar Cut)"
     },
     "1JqsariABZruFKRsBhdtR2POWSy5N7taY": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules (RED-I Remix)"
     },
     "1Oen8M0YuwbjaH5pxsYterB1XjmB44IXS": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules (Lee Fry Music Remix)"
     },
     "1cLfImUyvPPP0NRAajEjV_C5udu-phWPq": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules (Mr. ites Remix)"
     },
     "1WLQITkfUVdDyZ6RVC0sCuqbWiaVRxx51": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules (Dub) (RED-I Remix)"
     },
     "1eUxrkdrlhpDyQHEPYQsD4FtxNgV2p21S": {
-      "count": 1,
-      "last": "2026-12-09T05:41:49+00:00",
+      "count": 2,
+      "last": "2026-12-31T07:19:06+00:00",
       "label": "Jah Rules (Raw) (Mr. ites Remix)"
     },
     "1gvrC86D6tZNd7kFyclMCznlYBEgJaLKd": {
@@ -2006,11 +2006,28 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=3XkcQwLp_4M"
       }
+    },
+    {
+      "at": "2026-12-31T07:19:06+00:00",
+      "mode": "compilation",
+      "title": "Jah Rules — Full Album | Remix EP & Rastaveli Mc x Aryeh Yah x Afrikan Dub | Wami Records",
+      "seconds": 1256,
+      "visuals": [
+        "cover:Jah Rules"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b3601ceb2cb23eaecb01cfe",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=0VwQFQAg2RM"
+      }
     }
   ],
   "counters": {
     "short": 22,
-    "compilation": 24
+    "compilation": 25
   },
   "hosted": [
     {
