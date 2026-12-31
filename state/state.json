@@ -1036,6 +1036,11 @@
       "count": 1,
       "last": "2026-12-30T21:33:45+00:00",
       "label": "Getting Closer"
+    },
+    "1Btx5tW4QkfzpwWEL4WtuCh86410fW1jw": {
+      "count": 1,
+      "last": "2026-12-31T19:59:58+00:00",
+      "label": "Original Mix"
     }
   },
   "history": [
@@ -2023,10 +2028,27 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=0VwQFQAg2RM"
       }
+    },
+    {
+      "at": "2026-12-31T19:59:58+00:00",
+      "mode": "short",
+      "title": "Original Mix — Micronomade ft.Sugar Selektah #dub #steppa",
+      "seconds": 24,
+      "visuals": [
+        "cover:Coyllur"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b36b4399b8f22be58c6d5f5",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=ymRZfeEZrsg"
+      }
     }
   ],
   "counters": {
-    "short": 22,
+    "short": 23,
     "compilation": 25
   },
   "hosted": [
