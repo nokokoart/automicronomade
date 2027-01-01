@@ -1041,6 +1041,11 @@
       "count": 1,
       "last": "2026-12-31T19:59:58+00:00",
       "label": "Original Mix"
+    },
+    "1C-J5Zk6V72rjKuj4UkP9yfPve2wtfkOU": {
+      "count": 1,
+      "last": "2027-01-01T20:03:20+00:00",
+      "label": "Magia Dub x Micronomade"
     }
   },
   "history": [
@@ -2062,10 +2067,27 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=XYuFbgzA-8c"
       }
+    },
+    {
+      "at": "2027-01-01T20:03:20+00:00",
+      "mode": "short",
+      "title": "Magia Dub x Micronomade | Butumbaba + Micronomade · steppa for the low end #shorts",
+      "seconds": 29,
+      "visuals": [
+        "cover:Magia"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b3806825e14287879c05d67",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=bCEHPL1f93M"
+      }
     }
   ],
   "counters": {
-    "short": 23,
+    "short": 24,
     "compilation": 26
   },
   "hosted": [
