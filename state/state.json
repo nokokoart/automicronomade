@@ -51,8 +51,8 @@
       "label": "Mr. Fox Remixes (Various Artists)"
     },
     "1NSnRATEHDCJJmqmzGN8w4RSxA7eAUphs": {
-      "count": 3,
-      "last": "2026-12-19T05:43:27+00:00",
+      "count": 4,
+      "last": "2027-01-02T07:03:49+00:00",
       "label": "O_._R_._C. Siniestro (Full Album)"
     },
     "1v0LQen5Yt3RvD9GpiGl-b2xWfhFBDfhJ": {
@@ -81,8 +81,8 @@
       "label": "Jah Rules"
     },
     "14zDHZuD-ralkj38QKZWjY5WarZkEN5Cv": {
-      "count": 3,
-      "last": "2026-12-23T06:32:32+00:00",
+      "count": 4,
+      "last": "2027-01-02T07:03:49+00:00",
       "label": "Galaxias"
     },
     "1FHV-L8G7i39tfL8JdU6yz1q5qhMoQtOk": {
@@ -136,8 +136,8 @@
       "label": "Faça Você Mesmo"
     },
     "1hRVcMG2-QGIB6QD8mtuOHWhP_hWdsJOa": {
-      "count": 2,
-      "last": "2026-12-18T05:53:42+00:00",
+      "count": 3,
+      "last": "2027-01-02T07:03:49+00:00",
       "label": "More Steppers (The Remixes) Micronomade ft. Benjaminz"
     },
     "14wGWsYTg5mZg3BwCH4ENYfHwT2FKq3Eq": {
@@ -216,13 +216,13 @@
       "label": "JAH RULES"
     },
     "1vgZ7PMOt7mLuDnhoZ4npa8QefktrXMEi": {
-      "count": 1,
-      "last": "2026-12-20T05:38:41+00:00",
+      "count": 2,
+      "last": "2027-01-02T07:03:49+00:00",
       "label": "Falling Skies"
     },
     "1_YOGDbXsatc0XUiy4qRca3ErESVNS0_n": {
-      "count": 1,
-      "last": "2026-12-20T05:38:41+00:00",
+      "count": 2,
+      "last": "2027-01-02T07:03:49+00:00",
       "label": "(Mr. Ites Remix) More Steppers"
     },
     "134fNr2qjSiCOm20pCgoxckJA8-oF06FM": {
@@ -1046,6 +1046,31 @@
       "count": 1,
       "last": "2027-01-01T20:03:20+00:00",
       "label": "Magia Dub x Micronomade"
+    },
+    "1mtZjcHvasGx8flti_fDT60ATVrNQzdHu": {
+      "count": 1,
+      "last": "2027-01-02T07:03:49+00:00",
+      "label": "Falling Skies"
+    },
+    "1oV63Hy9ooQ7riJfi6AiDS-Q5LzWIxJoI": {
+      "count": 1,
+      "last": "2027-01-02T07:03:49+00:00",
+      "label": "Spectral Dub - Remix"
+    },
+    "1y13O7ZBB_2qqYQ_kOvgqajXIp76CwWQo": {
+      "count": 1,
+      "last": "2027-01-02T07:03:49+00:00",
+      "label": "Big Fyahball (Four Horsemen Version) ft. Fly Katanah, Jah Toni & Ras Makka"
+    },
+    "17ya3u2n-A2PYqyJ0n2hn73oMB8B5A-0o": {
+      "count": 1,
+      "last": "2027-01-02T07:03:49+00:00",
+      "label": "Barnard"
+    },
+    "1x2T8MlaUoEfaAacL4B5ZvOL4oNoVp-WY": {
+      "count": 1,
+      "last": "2027-01-02T07:03:49+00:00",
+      "label": "More Steppers (Mr. Ites Version)"
     }
   },
   "history": [
@@ -2084,11 +2109,32 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=bCEHPL1f93M"
       }
+    },
+    {
+      "at": "2027-01-02T07:03:49+00:00",
+      "mode": "compilation",
+      "title": "Soundsystem Dub Mix — 20 Minutes of Low End | Wami Records",
+      "seconds": 1342,
+      "visuals": [
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_0.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_1.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_2.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_3.jpg",
+        "/home/runner/work/automicronomade/automicronomade/work/compilation/visuals/cover_4.jpg"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b38a1473184761db8cc2714",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=rUcdMWd9-ow"
+      }
     }
   ],
   "counters": {
     "short": 24,
-    "compilation": 26
+    "compilation": 27
   },
   "hosted": [
     {
