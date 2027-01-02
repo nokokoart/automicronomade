@@ -1071,6 +1071,11 @@
       "count": 1,
       "last": "2027-01-02T07:03:49+00:00",
       "label": "More Steppers (Mr. Ites Version)"
+    },
+    "1bE3JqGzDJlxosihKa0qvMm-jNnLmy8c6": {
+      "count": 1,
+      "last": "2027-01-02T18:35:24+00:00",
+      "label": "DubItYa! ft. Ranking Youth"
     }
   },
   "history": [
@@ -2130,10 +2135,27 @@
         "status": "published",
         "url": "https://www.youtube.com/watch?v=rUcdMWd9-ow"
       }
+    },
+    {
+      "at": "2027-01-02T18:35:24+00:00",
+      "mode": "short",
+      "title": "DubItYa! ft. Ranking Youth — Heavy Waves meets Wallar Beats #dub #steppa",
+      "seconds": 31,
+      "visuals": [
+        "cover:Equality"
+      ],
+      "visibility": "public",
+      "dry_run": false,
+      "channel": "main",
+      "publish": {
+        "id": "6b394367ff709c61c71faaad",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=a2IH6Qxib9c"
+      }
     }
   ],
   "counters": {
-    "short": 24,
+    "short": 25,
     "compilation": 27
   },
   "hosted": [
